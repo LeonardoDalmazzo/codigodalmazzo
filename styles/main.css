@@ -1,0 +1,18 @@
+@layer reset, tokens, themes, typography, base, layout, components, motion, pages, utilities;
+@import url("reset.css") layer(reset);
+@import url("variaveis.css") layer(tokens);
+@import url("themes.css") layer(themes);
+@import url("typography.css") layer(typography);
+@import url("base.css") layer(base);
+@import url("layout.css") layer(layout);
+@import url("../components/buttons/buttons.css") layer(components);
+@import url("../components/header/header.css") layer(components);
+@import url("../components/footer/footer.css") layer(components);
+@import url("../components/cards/cards.css") layer(components);
+@import url("../components/study/study.css") layer(components);
+@import url("../components/forms/forms.css") layer(components);
+@import url("../components/accordion/accordion.css") layer(components);
+@import url("../components/kinetic/kinetic.css") layer(components);
+@import url("../components/marquee/marquee.css") layer(components);
+@import url("animations.css") layer(motion);
+@import url("utilities.css") layer(utilities);
