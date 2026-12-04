@@ -1,0 +1,2 @@
+.demo-dialog { width: min(27rem, calc(100% - var(--gutter) * 2)); border: var(--line) solid var(--color-border); border-radius: var(--radius); background: var(--color-background); color: var(--color-text-primary); box-shadow: var(--shadow); padding: var(--space-5); }
+.demo-dialog::backdrop { background: color-mix(in srgb, var(--black) 60%, transparent); }

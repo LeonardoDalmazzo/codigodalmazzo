@@ -1,0 +1,36 @@
+/* A escolha explícita prevalece. Sem armazenamento ou JS, vale o sistema. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: var(--black);
+  --color-surface: var(--gray-900);
+  --color-surface-raised: var(--gray-850);
+  --color-text-primary: var(--white);
+  --color-text-secondary: var(--gray-400);
+  --color-border: var(--gray-750);
+  --color-control-border: var(--gray-400);
+  --color-accent: var(--white);
+  --color-accent-contrast: var(--black);
+  --color-focus: var(--gray-200);
+  --color-hover: var(--gray-200);
+  --color-stage: var(--gray-850);
+  --color-grid: var(--gray-750);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-background: var(--black);
+    --color-surface: var(--gray-900);
+    --color-surface-raised: var(--gray-850);
+    --color-text-primary: var(--white);
+    --color-text-secondary: var(--gray-400);
+    --color-border: var(--gray-750);
+    --color-control-border: var(--gray-400);
+    --color-accent: var(--white);
+    --color-accent-contrast: var(--black);
+    --color-focus: var(--gray-200);
+    --color-hover: var(--gray-200);
+    --color-stage: var(--gray-850);
+    --color-grid: var(--gray-750);
+  }
+}

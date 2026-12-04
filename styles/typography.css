@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+body { font: 400 var(--type-body)/1.55 var(--font-family-primary); }
+h1, h2, h3, h4 { font-family: var(--font-family-display); font-weight: var(--weight-bold); text-wrap: balance; }
+h1, h2 { letter-spacing: -.065em; line-height: 1.01; }
+h2 { font-size: var(--type-title); }
+h3 { font-size: clamp(1.42rem, 2vw, 2rem); letter-spacing: -.045em; line-height: 1.15; }
+.lead { max-width: 46ch; font-size: var(--type-lead); color: var(--color-text-secondary); line-height: 1.52; }
+.label { font: var(--weight-medium) var(--type-label)/1.5 var(--font-family-mono); text-transform: uppercase; letter-spacing: .1em; }
+.label--rule { display: flex; align-items: center; gap: var(--space-2); }
+.label--rule::before { content: ''; width: 1.8rem; height: 2px; background: currentColor; }

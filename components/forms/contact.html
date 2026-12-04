@@ -1,0 +1,16 @@
+<form class="brief-form stack" data-brief-form>
+  <p id="brief-note">Prepare um briefing para orçamento, parceria ou colaboração. O download guarda o texto no seu dispositivo. O envio ficará disponível após a definição dos canais de contato.</p>
+  <fieldset class="brief-form__fields" disabled aria-describedby="brief-note">
+    <legend class="sr-only">Dados do briefing</legend>
+    <label>Nome (opcional)<input name="author" autocomplete="name" maxlength="100"></label>
+    <label>Assunto<select name="subject"><option>Orçamento</option><option>Parceria e colaboração</option><option>Contato comercial</option></select></label>
+    <label class="field-wide">
+      Sobre o projeto
+      <textarea name="message" required rows="4" maxlength="6000" placeholder="O que você gostaria de desenvolver ou resolver?"></textarea>
+    </label>
+    <button class="button field-wide" type="submit">Baixar meu briefing <svg class="icon" aria-hidden="true" focusable="false"><use href="{{root}}assets/icons/fontawesome.svg#download"></use></svg></button>
+  </fieldset>
+  <noscript>
+    <p>Ative o JavaScript para preparar o arquivo de texto.</p>
+  </noscript>
+</form>
