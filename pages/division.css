@@ -1,0 +1,9 @@
+@layer pages {
+  .breadcrumbs { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-4); color: var(--color-text-secondary); font-size: var(--type-small); }
+  .division-hero { display: grid; align-items: center; gap: var(--space-5); padding-block: var(--space-4) var(--section-space); }
+  .division-hero h1 { font-size: var(--type-hero); }
+  .division-areas { background: var(--color-surface); }
+  .division-areas .section-head, .division-next { align-self: start; }
+  .division-next { align-self: center; }
+  @media (min-width: 54rem) { .division-hero { grid-template-columns: 1fr 1fr; column-gap: var(--space-6); } }
+}
