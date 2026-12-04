@@ -1,0 +1,6 @@
+.accordion { border-top: var(--line) solid var(--color-border); }
+.accordion details { border-bottom: var(--line) solid var(--color-border); }
+.accordion summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-4); font-size: var(--type-lead); font-weight: var(--weight-bold); }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion details[open] summary .icon { transform: rotate(180deg); }
+.accordion details p { padding-bottom: var(--space-4); max-width: 62ch; color: var(--color-text-secondary); }

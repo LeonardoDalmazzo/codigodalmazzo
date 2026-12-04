@@ -1,0 +1,11 @@
+.card { display: flex; flex-direction: column; align-items: start; gap: var(--space-3); padding: var(--space-4); border: var(--line) solid var(--color-border); background: var(--color-background); border-radius: var(--radius); }
+.card > p { color: var(--color-text-secondary); }
+.card > .text-link { margin-top: auto; padding-top: var(--space-4); }
+.card__icon { display: grid; width: 3rem; height: 3rem; place-items: center; background: var(--color-surface); margin-bottom: var(--space-4); }
+.card__icon .icon { --icon-size: 1.35rem; }
+.card--archive { border-inline: 0; border-bottom: 0; border-radius: 0; padding-inline: 0; background: transparent; }
+.badge { display: inline-block; width: fit-content; font: 500 var(--type-label)/1.4 var(--font-family-mono); border: var(--line) solid var(--color-border); padding: .3em .6em; }
+.card__media { width: 100%; aspect-ratio: 2; display: grid; place-items: center; border: var(--line) dashed var(--color-border); color: var(--color-text-secondary); text-align: center; }
+.card__logo { max-height: 5rem; object-fit: contain; filter: grayscale(1); }
+.card__details dt { font-weight: var(--weight-bold); }
+.card__details dd { margin-bottom: var(--space-2); color: var(--color-text-secondary); }
