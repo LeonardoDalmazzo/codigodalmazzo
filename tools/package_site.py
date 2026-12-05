@@ -12,7 +12,7 @@ ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "
 # A lista explícita evita que uma pasta nova ou um arquivo de trabalho entre no ZIP.
 ASSETS = {
     "assets/fonts": "dm-sans-latin.woff2 OFL.txt",
-    "assets/icons": "fontawesome.svg site.svg LICENSE.txt",
+    "assets/icons": "lucide.svg site.svg LICENSE.txt",
     "assets/images": "toro-480.webp toro-960.webp onda-480.webp onda-960.webp torre-480.webp torre-960.webp",
     "styles": "main.css reset.css variaveis.css themes.css typography.css base.css layout.css utilities.css animations.css",
     "pages": "home.css division.css gallery.js",

@@ -4,8 +4,7 @@
 .site-header__actions { gap: var(--space-1); }
 .brand { width: fit-content; gap: .42em; font-size: clamp(1.22rem, 1.7vw, 1.7rem); letter-spacing: -.065em; font-weight: 500; text-decoration: none; line-height: 1; }
 .brand strong { font-weight: 760; }
-.brand__mark { background: var(--color-accent); color: var(--color-accent-contrast); width: 1.36em; height: 1.36em; display: grid; place-items: center; border-radius: var(--radius); }
-.brand__mark .icon { width: .91em; height: .91em; }
+.brand__mark { width: 1.5em; height: 1.5em; flex: none; }
 .primary-nav, .header-contact, .theme-toggle__sun, .theme-toggle[aria-pressed="true"] .theme-toggle__moon { display: none; }
 .theme-toggle[aria-pressed="true"] .theme-toggle__sun { display: block; }
 .site-menu > summary { list-style: none; }

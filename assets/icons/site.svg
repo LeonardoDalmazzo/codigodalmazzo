@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><!-- Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com/license/free - SVG paths CC BY 4.0, Copyright 2024 Fonticons, Inc. Adapted into symbols. --><rect width="64" height="64" rx="6" fill="#0b0b0b"/><g transform="translate(8 13) scale(.075)" fill="#fff"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-label="Ícone Código Dalmazzo">
+  <rect width="128" height="128" rx="22" fill="#0F0F0F" />
+  <g transform="translate(14, 34) scale(0.4545)">
+    <path d="M 88 24
+             L 32 53
+             C 24 57, 24 63, 32 67
+             L 84 94
+             C 94 99, 102 95, 107 85
+             L 131 35
+             C 136 25, 144 22, 155 24
+             C 178 28, 192 43, 192 60
+             C 192 78, 177 93, 152 96
+             L 126 96" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
