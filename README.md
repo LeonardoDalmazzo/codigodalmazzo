@@ -21,7 +21,7 @@ Acesse a [Home](http://127.0.0.1:8765/), o [Studio](http://127.0.0.1:8765/studio
 | `styles/`, `pages/` | CSS em camadas, tokens globais, estilos de página e galeria da Home |
 | `components/` | Fragmentos compartilhados, estilos e comportamentos específicos |
 | `scripts/` | Inicialização Vanilla JS, tema e animações com APIs nativas |
-| `assets/` | Fonte DM Sans, SVGs Font Awesome, licenças e estudos geométricos WebP |
+| `assets/` | Fonte DM Sans, ícones Lucide, licenças e formas vetoriais da marca |
 | `tools/` | Utilitários locais de autoria, sincronização, teste e empacotamento |
 | `docs/` | Decisões e instruções de manutenção |
 
@@ -30,6 +30,7 @@ Acesse a [Home](http://127.0.0.1:8765/), o [Studio](http://127.0.0.1:8765/studio
 - **Nova página ou componente.** Siga os exemplos de Studio e Tech. Edite o fragmento compartilhado em `components/` e sincronize com `py -B tools/sync_components.py`. [Arquitetura](docs/architecture.md) e [componentes](docs/components.md)
 - **Tema e identidade.** O botão no cabeçalho alterna o tema. Edite os primitivos e tokens em `styles/variaveis.css` e o mapeamento escuro em `styles/themes.css`. Confira as mudanças no catálogo. [Design System](docs/design-system.md)
 - **Animações.** Use `data-reveal` nos elementos e `data-stagger` no grupo. O catálogo inclui a cena sticky usada na Home. [Movimento](docs/animations.md)
+- **Portfólio.** Cadastre os projetos em `components/portfolio/projects.json` e sincronize as páginas. A prévia local inclui os trabalhos em revisão. O ZIP seleciona somente fichas e imagens aprovadas. [Cadastro, fontes e autorização](docs/portfolio.md)
 - **Validação.** Com o servidor ativo e o Playwright para Python e Chrome já disponíveis, execute `py -B tools/check_site.py http://127.0.0.1:8765/ --screenshots`. A opção de capturas grava em `.verificacao/`. [Testes da primeira versão](docs/validacao.md)
 
 ## Preparar o pacote de publicação
