@@ -90,7 +90,8 @@ function initDivisions(section) {
     }
     const bounds = panel.getBoundingClientRect();
     startY = section.getBoundingClientRect().top + section.clientTop + scrollY;
-    travel = section.clientHeight - panel.offsetHeight;
+    // A altura do espaçador mede a entrada; seu padding prolonga apenas o sticky.
+    travel = parseFloat(getComputedStyle(section, '::after').height);
     for (const flight of flights) {
       [flight.x, flight.y] = flight.path.origin(flight.slot.getBoundingClientRect(), bounds);
     }
