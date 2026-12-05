@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="../styles/main.css">
     <link rel="stylesheet" href="catalog.css">
     <script type="module" src="catalog.js"></script>
+    <link rel="stylesheet" href="../components/portfolio/portfolio.css">
+    <script type="module" src="../components/portfolio/portfolio.js"></script>
     <script type="module" src="../scripts/main.js"></script>
   </head>
   <body id="topo">
@@ -68,6 +70,7 @@
             <a href="#componentes">Componentes</a>
             <a href="#formularios">Formulários</a>
             <a href="#movimento">Movimento</a>
+            <a href="#projetos">Portfólio editorial</a>
           </nav>
         </header>
         <section class="section stack" id="fundacao">
@@ -304,6 +307,182 @@
           </div>
         </section>
       </div>
+      <details class="container">
+        <summary>Como usar o portfólio editorial</summary>
+        <p>O exemplo abaixo usa o mesmo componente e os mesmos registros da Home. Cada ficha combina categoria, autoria, descrição, serviços, tecnologias e capturas reais. As fichas alternam a posição do texto e do mockup em telas largas.</p>
+        <p>A rolagem, o seletor e as setas compartilham a mesma posição. Em telas menores, com movimento reduzido ou sem JavaScript, o índice leva aos artigos em sequência vertical.</p>
+        <p>Cadastre o trabalho em <code>components/portfolio/projects.json</code>, adicione as imagens na pasta do projeto e execute <code>py -B tools/sync_components.py</code>. O campo <code>caseStudyUrl</code> recebe o caminho de um estudo já disponível. O pacote público inclui somente registros com <code>publicationStatus</code> igual a <code>aprovado</code>.</p>
+      </details>
+      <!-- shared:portfolio -->
+      <section class="portfolio" id="projetos" data-portfolio aria-labelledby="projects-title">
+        <header class="portfolio__intro container">
+          <p class="label label--rule">Portfólio</p>
+          <h2 id="projects-title" data-reveal>Projetos selecionados.</h2>
+          <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um trabalho pelo índice.</p>
+          <div class="portfolio__paths">
+            <details><summary>Índice de projetos</summary><ol><li><a href="#projeto-loctubo">LocTubo</a></li><li><a href="#projeto-arya-mecanica">Aryá Mecânica</a></li><li><a href="#projeto-sandra-barreto">Podologia Sandra Barreto</a></li><li><a href="#projeto-hospedagem-gerenciada">Hospedagem gerenciada</a></li><li><a href="#projeto-the-oficina-system">The Oficina System</a></li><li><a href="#projeto-3finances">3Finances</a></li></ol></details>
+            <a href="#portfolio-fim">Pular portfólio</a>
+          </div>
+        </header>
+        <div class="portfolio__scene">
+          <div class="portfolio__panel">
+            <div class="container">
+              <div class="portfolio__controls" hidden>
+                <span class="label">Seleção de projetos</span>
+                <label><span class="sr-only">Escolher projeto</span><select><option value="0">LocTubo</option><option value="1">Aryá Mecânica</option><option value="2">Podologia Sandra Barreto</option><option value="3">Hospedagem gerenciada</option><option value="4">The Oficina System</option><option value="5">3Finances</option></select></label>
+                <output aria-live="polite" aria-atomic="true">01 / 06</output>
+                <button class="button button--icon" type="button" data-project-step="-1" aria-label="Projeto anterior"><svg class="icon" aria-hidden="true"><use href="../assets/icons/lucide.svg#arrow-left"></use></svg></button>
+                <button class="button button--icon" type="button" data-project-step="1" aria-label="Próximo projeto"><svg class="icon" aria-hidden="true"><use href="../assets/icons/lucide.svg#arrow-right"></use></svg></button>
+                <a class="portfolio__skip" href="#portfolio-fim">Pular portfólio</a>
+                <div class="portfolio__progress" aria-hidden="true"></div>
+              </div>
+              <div class="portfolio__viewport">
+                <div class="portfolio__track">
+                  <article class="project-card" id="projeto-loctubo" aria-labelledby="titulo-loctubo" tabindex="-1">
+                    <header class="project-card__heading">
+                      <p class="project-card__category label"><span>01</span> Desenvolvimento web · Marketing</p>
+                      <h3 id="titulo-loctubo">LocTubo</h3>
+                      <p class="project-card__nature">Experiência profissional dos colaboradores</p>
+                    </header>
+                    <figure class="project-card__figure">
+                      <div class="project-card__plate">
+                        <div class="project-frame project-frame--desktop"><img loading="lazy" decoding="async" src="../assets/images/projects/loctubo/desktop.webp" width="1120" height="700" alt="Abertura da LocTubo com busca de equipamentos para construção."></div>
+                  <div class="project-frame project-frame--phone"><img loading="lazy" decoding="async" src="../assets/images/projects/loctubo/mobile.webp" width="390" height="780" alt="Landing page móvel para locação de andaimes em São Paulo."></div>
+                      </div>
+                      <figcaption>Catálogo e landing page de andaimes</figcaption>
+                    </figure>
+                    <div class="project-card__copy">
+                      <p class="project-card__headline">Do catálogo ao orçamento de obra.</p>
+                      <p class="project-card__description">Busca por equipamento, filtros por aplicação e orçamento pelo WhatsApp conectam o catálogo de locação às páginas de campanha.</p>
+                      <dl class="project-card__facts">
+                        <dt>Serviços</dt><dd>Desenvolvimento e manutenção web, landing pages, SEO, Google Ads e dashboards de conversão.</dd>
+                        <dt>Tecnologias</dt><dd>HTML5, CSS3, JavaScript</dd>
+                      </dl>
+                      <a class="text-link" href="https://www.loctubo.com.br/">Visitar site <svg class="icon" aria-hidden="true"><use href="../assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                    </div>
+                  </article>
+                  <article class="project-card" id="projeto-arya-mecanica" aria-labelledby="titulo-arya-mecanica" tabindex="-1">
+                    <header class="project-card__heading">
+                      <p class="project-card__category label"><span>02</span> Web · Experiência de navegação</p>
+                      <h3 id="titulo-arya-mecanica">Aryá Mecânica</h3>
+                      <p class="project-card__nature">Experiência profissional dos colaboradores</p>
+                    </header>
+                    <figure class="project-card__figure">
+                      <div class="project-card__plate">
+                        <div class="project-frame project-frame--desktop"><img loading="lazy" decoding="async" src="../assets/images/projects/arya-mecanica/desktop.webp" width="1120" height="700" alt="Página da Aryá Mecânica com fotografia da oficina e identidade em preto e laranja."></div>
+                  <div class="project-frame project-frame--phone"><img loading="lazy" decoding="async" src="../assets/images/projects/arya-mecanica/mobile.webp" width="390" height="780" alt="Abertura do site da oficina no celular."></div>
+                      </div>
+                      <figcaption>Site da oficina</figcaption>
+                    </figure>
+                    <div class="project-card__copy">
+                      <p class="project-card__headline">Uma oficina de motos em primeiro plano.</p>
+                      <p class="project-card__description">Fotografia da oficina, serviços e galeria de trabalhos conduzem o visitante até o formulário de contato.</p>
+                      <dl class="project-card__facts">
+                        <dt>Serviços</dt><dd>Site institucional responsivo, apresentação de serviços e contato com envio em PHP.</dd>
+                        <dt>Tecnologias</dt><dd>HTML, CSS, JavaScript, PHP</dd>
+                      </dl>
+                      <a class="text-link" href="https://aryamecanica.com/">Visitar site <svg class="icon" aria-hidden="true"><use href="../assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                    </div>
+                  </article>
+                  <article class="project-card" id="projeto-sandra-barreto" aria-labelledby="titulo-sandra-barreto" tabindex="-1">
+                    <header class="project-card__heading">
+                      <p class="project-card__category label"><span>03</span> SEO local · Marketing digital</p>
+                      <h3 id="titulo-sandra-barreto">Podologia Sandra Barreto</h3>
+                      <p class="project-card__nature">Experiência profissional dos colaboradores</p>
+                    </header>
+                    <figure class="project-card__figure">
+                      <div class="project-card__plate">
+                        <div class="project-frame project-frame--desktop"><img loading="lazy" decoding="async" src="../assets/images/projects/sandra-barreto/desktop.webp" width="1120" height="700" alt="Página inicial do consultório com especialidades e acesso ao agendamento."></div>
+                  <div class="project-frame project-frame--phone"><img loading="lazy" decoding="async" src="../assets/images/projects/sandra-barreto/mobile.webp" width="390" height="780" alt="Home de podologia adaptada para celular."></div>
+                      </div>
+                      <figcaption>Site do consultório</figcaption>
+                    </figure>
+                    <div class="project-card__copy">
+                      <p class="project-card__headline">Da busca local ao agendamento.</p>
+                      <p class="project-card__description">Páginas de tratamentos, guias e conteúdo por região aproximam a busca por podologia no Campo Belo do contato pelo WhatsApp.</p>
+                      <dl class="project-card__facts">
+                        <dt>Serviços</dt><dd>Manutenção do site, SEO, Google Ads, mensuração de eventos e conversões, dashboards e gestão da hospedagem.</dd>
+                        <dt>Tecnologias</dt><dd>HTML, CSS, JavaScript</dd>
+                      </dl>
+                      <a class="text-link" href="https://www.sandrabarreto.com.br/">Visitar site <svg class="icon" aria-hidden="true"><use href="../assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                    </div>
+                  </article>
+                  <article class="project-card" id="projeto-hospedagem-gerenciada" aria-labelledby="titulo-hospedagem-gerenciada" tabindex="-1">
+                    <header class="project-card__heading">
+                      <p class="project-card__category label"><span>04</span> Hospedagem · Infraestrutura</p>
+                      <h3 id="titulo-hospedagem-gerenciada">Hospedagem gerenciada</h3>
+                      <p class="project-card__nature">Serviço próprio de Leonardo Dalmazzo</p>
+                    </header>
+                    <figure class="project-card__figure">
+                      <div class="project-card__plate">
+                        <div class="project-frame project-frame--desktop"><img loading="lazy" decoding="async" src="../assets/images/projects/hospedagem-gerenciada/desktop.webp" width="1120" height="700" alt="Página de hospedagem gerenciada com resumo da gestão técnica e acesso aos planos."></div>
+                  <div class="project-frame project-frame--phone"><img loading="lazy" decoding="async" src="../assets/images/projects/hospedagem-gerenciada/mobile.webp" width="390" height="780" alt="Apresentação do serviço de hospedagem no celular."></div>
+                      </div>
+                      <figcaption>Página do serviço</figcaption>
+                    </figure>
+                    <div class="project-card__copy">
+                      <p class="project-card__headline">Depois que o site entra no ar.</p>
+                      <p class="project-card__description">A página reúne planos, condições e perguntas frequentes sobre a operação de um website.</p>
+                      <dl class="project-card__facts">
+                        <dt>Serviços</dt><dd>Configuração do ambiente, gestão de HTTPS, cópias de segurança e publicação de versões.</dd>
+                        <dt>Tecnologias</dt><dd>HTML, CSS, JavaScript</dd>
+                      </dl>
+                      <a class="text-link" href="https://leonardodalmazzo.com/hospedagem-de-sites/">Visitar site <svg class="icon" aria-hidden="true"><use href="../assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                    </div>
+                  </article>
+                  <article class="project-card" id="projeto-the-oficina-system" aria-labelledby="titulo-the-oficina-system" tabindex="-1">
+                    <header class="project-card__heading">
+                      <p class="project-card__category label"><span>05</span> Software · SaaS</p>
+                      <h3 id="titulo-the-oficina-system">The Oficina System</h3>
+                      <p class="project-card__nature">Produto próprio · Em desenvolvimento</p>
+                    </header>
+                    <figure class="project-card__figure">
+                      <div class="project-card__plate">
+                        <div class="project-frame project-frame--desktop"><img loading="lazy" decoding="async" src="../assets/images/projects/the-oficina-system/desktop.webp" width="1120" height="738" alt="Índice do manual do The Oficina System, com capítulos sobre a operação da oficina."></div>
+                  <div class="project-frame project-frame--phone"><img loading="lazy" decoding="async" src="../assets/images/projects/the-oficina-system/mobile.webp" width="360" height="780" alt="Capítulo do manual do produto em tela móvel."></div>
+                      </div>
+                      <figcaption>Manual do produto</figcaption>
+                    </figure>
+                    <div class="project-card__copy">
+                      <p class="project-card__headline">Da ficha da moto à ordem de serviço.</p>
+                      <p class="project-card__description">ERP e CRM para oficinas de motocicletas. O sistema relaciona clientes, motos, peças, fornecedores e ordens de serviço.</p>
+                      <dl class="project-card__facts">
+                        <dt>Serviços</dt><dd>Desenvolvimento do produto, catálogo de peças e histórico das ordens de serviço.</dd>
+                        <dt>Tecnologias</dt><dd>C#, Blazor, EF Core, PostgreSQL</dd>
+                      </dl>
+                    </div>
+                  </article>
+                  <article class="project-card" id="projeto-3finances" aria-labelledby="titulo-3finances" tabindex="-1">
+                    <header class="project-card__heading">
+                      <p class="project-card__category label"><span>06</span> Software · SaaS</p>
+                      <h3 id="titulo-3finances">3Finances</h3>
+                      <p class="project-card__nature">Produto próprio · Em desenvolvimento</p>
+                    </header>
+                    <figure class="project-card__figure">
+                      <div class="project-card__plate">
+                        <div class="project-frame project-frame--desktop"><img loading="lazy" decoding="async" src="../assets/images/projects/3finances/desktop.webp" width="1120" height="630" alt="Tela de boas-vindas do 3Finances com atalhos de navegação."></div>
+                  <div class="project-frame project-frame--detail"><img loading="lazy" decoding="async" src="../assets/images/projects/3finances/login.webp" width="640" height="360" alt="Tela de entrada do 3Finances."></div>
+                      </div>
+                      <figcaption>Boas-vindas e acesso</figcaption>
+                    </figure>
+                    <div class="project-card__copy">
+                      <p class="project-card__headline">Organização financeira no dia a dia.</p>
+                      <p class="project-card__description">Lançamentos, categorias de gastos e formas de pagamento alimentam as visualizações de acompanhamento financeiro.</p>
+                      <dl class="project-card__facts">
+                        <dt>Serviços</dt><dd>Desenvolvimento da aplicação, cadastros e acesso por conta de usuário.</dd>
+                        <dt>Tecnologias</dt><dd>C#, Blazor Server, EF Core, Identity, PostgreSQL e SQLite</dd>
+                      </dl>
+                      <a class="text-link" href="https://threefinances.onrender.com/Account/Login?ReturnUrl=%2F">Visitar site <svg class="icon" aria-hidden="true"><use href="../assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span id="portfolio-fim" tabindex="-1" class="portfolio__end"><span class="sr-only">Fim do portfólio</span></span>
+      </section>
+      <!-- /shared:portfolio -->
       <section class="kinetic" data-kinetic aria-label="Processo criativo">
         <div class="kinetic__panel">
           <p class="label">Processo criativo</p>

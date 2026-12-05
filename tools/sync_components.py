@@ -2,6 +2,11 @@
 from pathlib import Path
 import re
 
+if __package__:
+    from .portfolio import render_portfolio
+else:
+    from portfolio import render_portfolio
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("index.html", "studio/index.html", "tech/index.html", "design-system/index.html")
 PARTS = {
@@ -18,8 +23,11 @@ def sync(page):
     prefix = "../" * (len(Path(page).parts) - 1)
 
     def render(match):
-        source = (ROOT / PARTS[match[3]]).read_text(encoding="utf-8")
-        markup = source.strip().replace("{{root}}", prefix)
+        if match[3] == "portfolio":
+            markup = render_portfolio(prefix)
+        else:
+            source = (ROOT / PARTS[match[3]]).read_text(encoding="utf-8")
+            markup = source.strip().replace("{{root}}", prefix)
         if page == "index.html":
             markup = markup.replace('href="index.html#', 'href="#')
         lines = [match[2], *markup.splitlines(), match[4]]
