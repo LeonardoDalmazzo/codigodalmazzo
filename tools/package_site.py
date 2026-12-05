@@ -13,7 +13,7 @@ ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "
 ASSETS = {
     "assets/fonts": "dm-sans-latin.woff2 OFL.txt",
     "assets/icons": "lucide.svg site.svg LICENSE.txt",
-    "assets/images": "toro-480.webp toro-960.webp onda-480.webp onda-960.webp torre-480.webp torre-960.webp",
+    "assets/images": "toro.svg helice.svg torre.svg",
     "styles": "main.css reset.css variaveis.css themes.css typography.css base.css layout.css utilities.css animations.css",
     "pages": "home.css division.css gallery.js",
     "scripts": "main.js",
@@ -27,7 +27,7 @@ ASSETS = {
     "components/accordion": "accordion.css",
     "components/kinetic": "kinetic.css",
     "components/marquee": "marquee.css marquee.js",
-    "components/study": "study.css",
+    "components/study": "study.css study.js",
 }
 
 

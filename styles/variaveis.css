@@ -23,6 +23,10 @@
   --color-hover: var(--gray-850);
   --color-stage: var(--gray-050);
   --color-grid: var(--gray-200);
+  --study-ink: #111;
+  --toro-hover: #EF233C;
+  --helice-hover: #FF008A;
+  --torre-hover: #7C3AED;
   --font-family-primary: 'DM Sans', Arial, sans-serif;
   --font-family-display: var(--font-family-primary);
   --font-family-mono: Consolas, 'Liberation Mono', monospace;

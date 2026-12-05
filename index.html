@@ -81,9 +81,17 @@
         <figure class="study" data-gallery>
           <div class="study__art">
             <div class="study__frame" aria-hidden="true"></div>
-            <img src="assets/images/toro-960.webp" srcset="assets/images/toro-480.webp 480w, assets/images/toro-960.webp 960w" sizes="(min-width: 54rem) 47vw, 92vw" width="960" height="800" alt="Escultura anelar formada por lâminas com uma torção contínua." fetchpriority="high" decoding="async">
+            <div class="study__object">
+              <svg class="geometry is-current" data-shape="toro" data-title="Toro · integração e continuidade" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="Elipses entrelaçadas formam um anel com abertura central." focusable="false"><use href="assets/images/toro.svg#lines"></use></svg>
+              <template>
+                <svg class="geometry" data-shape="helice" data-title="Hélice · criatividade e movimento" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="Anéis elípticos se deslocam em uma curva helicoidal." focusable="false"><use href="assets/images/helice.svg#lines"></use></svg>
+              </template>
+              <template>
+                <svg class="geometry" data-shape="torre" data-title="Torre · estrutura e engenharia" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="Quadriláteros sobrepostos se desdobram até formar uma ponta." focusable="false"><use href="assets/images/torre.svg#lines"></use></svg>
+              </template>
+            </div>
           </div>
-          <figcaption><span class="study__caption" aria-live="polite"><span class="label" data-counter>Estudo 01</span><span data-study-name>Toro em torção</span></span><span class="study__controls" hidden><button type="button" class="button button--icon" data-step="-1" aria-label="Estudo anterior"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-left"></use></svg></button><button type="button" class="button button--icon" data-step="1" aria-label="Próximo estudo"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></button></span></figcaption>
+          <figcaption><span class="study__caption" aria-live="polite"><span class="label" data-counter>Estudo 01</span><span data-study-name>Toro · integração e continuidade</span></span><span class="study__controls" hidden><button type="button" class="button button--icon" data-step="-1" aria-label="Estudo anterior"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-left"></use></svg></button><button type="button" class="button button--icon" data-step="1" aria-label="Próximo estudo"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></button></span></figcaption>
         </figure>
         <a class="hero__scroll label" href="#sobre"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-down"></use></svg> Role para explorar</a>
       </section>
@@ -118,22 +126,25 @@
             <p class="label label--rule">Áreas de atuação</p>
             <h2 id="divisions-title">Nossas divisões.</h2>
           </div>
-          <div class="card-grid" data-stagger>
-            <article class="card" data-reveal>
-              <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#code-xml"></use></svg></span>
+          <div class="card-grid">
+            <article class="card division-card division-card--toro">
+              <div class="division-card__art"><svg class="geometry" data-shape="toro" viewBox="0 0 480 400" width="480" height="400" aria-hidden="true" focusable="false"><use href="assets/images/toro.svg#lines"></use></svg></div>
               <h3>codigodalmazzo</h3>
+              <p class="division-card__concept">Toro · integração e continuidade</p>
               <p>Engenharia de software, produtos SaaS e design de experiências digitais.</p>
               <a class="text-link" href="#servicos">Explorar serviços <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
             </article>
-            <article class="card" data-reveal>
-              <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#pen-tool"></use></svg></span>
-              <h3>codigodalmazzo studio</h3>
+            <article class="card division-card division-card--helice">
+              <div class="division-card__art"><svg class="geometry" data-shape="helice" viewBox="0 0 480 400" width="480" height="400" aria-hidden="true" focusable="false"><use href="assets/images/helice.svg#lines"></use></svg></div>
+              <h3>studio</h3>
+              <p class="division-card__concept">Hélice · criatividade e movimento</p>
               <p>Estratégia de comunicação, campanhas e produção de conteúdo.</p>
               <a class="text-link" href="studio/">Conhecer o Studio <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
             </article>
-            <article class="card" data-reveal>
-              <span class="card__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#cpu"></use></svg></span>
-              <h3>codigodalmazzo tech</h3>
+            <article class="card division-card division-card--torre">
+              <div class="division-card__art"><svg class="geometry" data-shape="torre" viewBox="0 0 480 400" width="480" height="400" aria-hidden="true" focusable="false"><use href="assets/images/torre.svg#lines"></use></svg></div>
+              <h3>tech</h3>
+              <p class="division-card__concept">Torre · estrutura e engenharia</p>
               <p>Infraestrutura, manutenção e suporte aos ambientes de TI.</p>
               <a class="text-link" href="tech/">Conhecer a Tech <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
             </article>
