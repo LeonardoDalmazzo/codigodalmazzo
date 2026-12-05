@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.6.0 — Movimento e pintura no processo criativo
+
+A Home ganha uma pausa após o encaixe dos símbolos nas divisões. A rolagem conduz as três esferas pela órbita em Serviços até os impactos nas letras de Arquitetura, Design e Código. A pintura direcional acompanha a rolagem nos dois sentidos. As páginas comerciais seguem planejadas para uma entrega futura.
+
 ## v0.5.0 — Portfolio & Team
 
 Primeira versão consolidada na `main`. A fundação e a skill já estavam integradas à `develop` em `05405eb`. Os marcos abaixo organizam as entregas por assunto. A primeira tag do repositório é `v0.5.0`.

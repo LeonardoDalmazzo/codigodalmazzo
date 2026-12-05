@@ -1,4 +1,12 @@
 const clamp = value => Math.max(0, Math.min(1, value));
+export const alignmentProgress = .38;
+
+export function kineticTravel(scene) {
+  if (scene.hasAttribute('data-ink-ready')) {
+    return parseFloat(getComputedStyle(scene, '::after').paddingTop) / alignmentProgress;
+  }
+  return scene.offsetHeight - scene.firstElementChild.offsetHeight;
+}
 
 export function initScroll() {
   const bar = document.querySelector('.page-progress');
@@ -15,7 +23,7 @@ export function initScroll() {
     ranges.forEach(({ element, top, length }) => {
       const progress = clamp((y - top) / length);
       // Convergência até 38%, leitura no centro, dispersão depois de 66%.
-      const offset = Math.max(0, 1 - progress / .38) - Math.max(0, (progress - .66) / .34);
+      const offset = Math.max(0, 1 - progress / alignmentProgress) - Math.max(0, (progress - .66) / .34);
       element.style.setProperty('--spread', offset.toFixed(4));
       element.style.setProperty('--distance', Math.abs(offset).toFixed(4));
     });
@@ -31,7 +39,7 @@ export function initScroll() {
     ranges = reduced.matches ? [] : scenes.map(element => ({
       element,
       top: element.getBoundingClientRect().top + window.scrollY,
-      length: Math.max(1, element.offsetHeight - element.firstElementChild.offsetHeight),
+      length: Math.max(1, kineticTravel(element)),
     }));
     schedule();
   }

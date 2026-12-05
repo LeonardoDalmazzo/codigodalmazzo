@@ -20,7 +20,7 @@ ASSETS = {
     "assets/icons": "lucide.svg site.svg LICENSE.txt",
     "assets/images": "toro.svg helice.svg torre.svg",
     "styles": "main.css reset.css variaveis.css themes.css typography.css base.css layout.css utilities.css animations.css",
-    "pages": "home.css division.css gallery.js divisions.js",
+    "pages": "home.css division.css gallery.js divisions.js ink.css ink.js",
     "scripts": "main.js",
     "scripts/core": "theme-initial.js theme.js",
     "scripts/animations": "reveal.js scroll.js",

@@ -20,7 +20,11 @@
     position: sticky; top: 0; height: 100svh; padding-block: 0; display: grid; align-content: center;
     overflow: clip; isolation: isolate;
   }
-  .divisions[data-pin]::after { content: ''; display: block; height: 120svh; }
+  .divisions[data-pin] { --division-hold: 40svh; }
+  .divisions[data-pin]::after {
+    content: ''; display: block; box-sizing: content-box;
+    height: 120svh; padding-bottom: var(--division-hold);
+  }
   .divisions[data-pin] .division-card { overflow: visible; }
   .divisions[data-pin] .geometry {
     position: relative; z-index: 1;

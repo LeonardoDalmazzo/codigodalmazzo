@@ -59,7 +59,8 @@ def check_motion(page, base, width, height):
     def state(progress):
         return scene.evaluate("""async (node, p) => {
           const panel = node.firstElementChild;
-          const top = node.offsetTop + (node.offsetHeight - panel.offsetHeight) * p;
+          const travel = node.hasAttribute('data-ink-ready') ? panel.offsetHeight * .75 : node.offsetHeight - panel.offsetHeight;
+          const top = node.offsetTop + travel * p;
           window.scrollTo({top, behavior:'instant'});
           await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
           const style = getComputedStyle(node);
@@ -69,6 +70,21 @@ def check_motion(page, base, width, height):
     start, middle, end, back = [state(p) for p in (0, .5, 1, .5)]
     assert start[0] > .95 and abs(middle[0]) < .01 and end[0] < -.95
     assert abs(middle[1]) < 2 and abs(back[0]) < .01 and start[2] < end[2]
+    if scene.get_attribute("data-ink-ready") is not None:
+        masks = scene.locator(".ink-fill")
+        paint, hold = scene.evaluate("""s => {
+          const spacer = getComputedStyle(s,'::after'), approach = parseFloat(spacer.paddingTop);
+          const length = parseFloat(spacer.height), rest = parseFloat(spacer.paddingBottom);
+          const travel = s.firstElementChild.offsetHeight * .75;
+          return [(approach + length / 2) / travel, (approach + length + rest / 2) / travel];
+        }""")
+        state(paint)
+        halfway = masks.evaluate_all("nodes => nodes.map(e => e.style.clipPath)")
+        assert len(halfway) == 3 and all(mask.startswith("polygon(") for mask in halfway)
+        assert abs(state(hold)[1]) < 2
+        assert masks.evaluate_all("nodes => nodes.every(e => e.style.clipPath === 'none')")
+        state(paint)
+        assert halfway == masks.evaluate_all("nodes => nodes.map(e => e.style.clipPath)")
     page.emulate_media(reduced_motion="reduce")
     assert scene.locator(".kinetic__panel").evaluate("e => getComputedStyle(e).position") == "static"
     assert page.locator(".marquee__toggle").is_hidden()

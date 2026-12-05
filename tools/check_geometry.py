@@ -33,7 +33,7 @@ def check_heroes(page, base):
 def seek(scene, fraction):
     scene.evaluate("""async (s, p) => {
       const top = s.getBoundingClientRect().top + scrollY + s.clientTop;
-      scrollTo({top: top + p * (s.clientHeight - s.firstElementChild.offsetHeight), behavior: 'instant'});
+      scrollTo({top: top + p * parseFloat(getComputedStyle(s,'::after').height), behavior: 'instant'});
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
     }""", fraction)
 
@@ -68,7 +68,7 @@ def check_flights(page, base):
     assert boxes(symbols) == halfway
 
     # A roda move o desenho sob o ponteiro parado. O destino vazio não ganha cor.
-    travel = scene.evaluate("s => s.clientHeight - s.firstElementChild.offsetHeight")
+    travel = scene.evaluate("s => parseFloat(getComputedStyle(s,'::after').height)")
     for i, box in enumerate(halfway):
         seek(scene, 0)
         page.mouse.move(box["x"] + box["width"] * .57, box["y"] + box["height"] * .48)
@@ -94,7 +94,15 @@ def check_flights(page, base):
     page.mouse.move(*overlap[:2])
     expect(symbols.nth(overlap[2])).to_have_css("color", COLORS[overlap[2]])
     assert scene.locator("[data-ink-hover]").count() == 1
-    seek(scene, 1.15)
+    total = scene.evaluate("s => s.clientHeight - s.firstElementChild.offsetHeight")
+    assert total > travel
+    midpoint = (travel + total) / (2 * travel)
+    for fraction in (midpoint, (total - 2) / travel, midpoint):
+        seek(scene, fraction)
+        assert boxes(cards) == original and boxes(symbols) == boxes(scene.locator(".division-card__art"))
+        assert abs(panel.bounding_box()["y"]) < 1 and scene.locator("[data-docked]").count() == 3
+        assert page.locator(".ink-layer").is_hidden()
+    seek(scene, (total + 150) / travel)
     assert panel.bounding_box()["y"] < -100
     page.emulate_media(reduced_motion="reduce")
     expect(scene).not_to_have_attribute("data-pin", "")
