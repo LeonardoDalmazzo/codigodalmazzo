@@ -1,0 +1,165 @@
+[
+  {
+    "slug": "loctubo",
+    "title": "LocTubo",
+    "category": "Desenvolvimento web · Marketing",
+    "nature": "Experiência profissional dos colaboradores",
+    "headline": "Do catálogo ao orçamento de obra.",
+    "description": "Busca por equipamento, filtros por aplicação e orçamento pelo WhatsApp conectam o catálogo de locação às páginas de campanha.",
+    "services": "Desenvolvimento e manutenção web, landing pages, SEO, Google Ads e dashboards de conversão.",
+    "technologies": "HTML5, CSS3, JavaScript",
+    "websiteUrl": "https://www.loctubo.com.br/",
+    "publicationStatus": "em-revisao",
+    "caption": "Catálogo e landing page de andaimes",
+    "images": [
+      {
+        "file": "desktop.webp",
+        "alt": "Abertura da LocTubo com busca de equipamentos para construção.",
+        "width": 1120,
+        "height": 700
+      },
+      {
+        "file": "mobile.webp",
+        "alt": "Landing page móvel para locação de andaimes em São Paulo.",
+        "width": 390,
+        "height": 780
+      }
+    ]
+  },
+  {
+    "slug": "arya-mecanica",
+    "title": "Aryá Mecânica",
+    "category": "Web · Experiência de navegação",
+    "nature": "Experiência profissional dos colaboradores",
+    "headline": "Uma oficina de motos em primeiro plano.",
+    "description": "Fotografia da oficina, serviços e galeria de trabalhos conduzem o visitante até o formulário de contato.",
+    "services": "Site institucional responsivo, apresentação de serviços e contato com envio em PHP.",
+    "technologies": "HTML, CSS, JavaScript, PHP",
+    "websiteUrl": "https://aryamecanica.com/",
+    "publicationStatus": "em-revisao",
+    "caption": "Site da oficina",
+    "images": [
+      {
+        "file": "desktop.webp",
+        "alt": "Página da Aryá Mecânica com fotografia da oficina e identidade em preto e laranja.",
+        "width": 1120,
+        "height": 700
+      },
+      {
+        "file": "mobile.webp",
+        "alt": "Abertura do site da oficina no celular.",
+        "width": 390,
+        "height": 780
+      }
+    ]
+  },
+  {
+    "slug": "sandra-barreto",
+    "title": "Podologia Sandra Barreto",
+    "category": "SEO local · Marketing digital",
+    "nature": "Experiência profissional dos colaboradores",
+    "headline": "Da busca local ao agendamento.",
+    "description": "Páginas de tratamentos, guias e conteúdo por região aproximam a busca por podologia no Campo Belo do contato pelo WhatsApp.",
+    "services": "Manutenção do site, SEO, Google Ads, mensuração de eventos e conversões, dashboards e gestão da hospedagem.",
+    "technologies": "HTML, CSS, JavaScript",
+    "websiteUrl": "https://www.sandrabarreto.com.br/",
+    "publicationStatus": "em-revisao",
+    "caption": "Site do consultório",
+    "images": [
+      {
+        "file": "desktop.webp",
+        "alt": "Página inicial do consultório com especialidades e acesso ao agendamento.",
+        "width": 1120,
+        "height": 700
+      },
+      {
+        "file": "mobile.webp",
+        "alt": "Home de podologia adaptada para celular.",
+        "width": 390,
+        "height": 780
+      }
+    ]
+  },
+  {
+    "slug": "hospedagem-gerenciada",
+    "title": "Hospedagem gerenciada",
+    "category": "Hospedagem · Infraestrutura",
+    "nature": "Serviço próprio de Leonardo Dalmazzo",
+    "headline": "Depois que o site entra no ar.",
+    "description": "A página reúne planos, condições e perguntas frequentes sobre a operação de um website.",
+    "services": "Configuração do ambiente, gestão de HTTPS, cópias de segurança e publicação de versões.",
+    "technologies": "HTML, CSS, JavaScript",
+    "websiteUrl": "https://leonardodalmazzo.com/hospedagem-de-sites/",
+    "publicationStatus": "em-revisao",
+    "caption": "Página do serviço",
+    "images": [
+      {
+        "file": "desktop.webp",
+        "alt": "Página de hospedagem gerenciada com resumo da gestão técnica e acesso aos planos.",
+        "width": 1120,
+        "height": 700
+      },
+      {
+        "file": "mobile.webp",
+        "alt": "Apresentação do serviço de hospedagem no celular.",
+        "width": 390,
+        "height": 780
+      }
+    ]
+  },
+  {
+    "slug": "the-oficina-system",
+    "title": "The Oficina System",
+    "category": "Software · SaaS",
+    "nature": "Produto próprio",
+    "status": "Em desenvolvimento",
+    "headline": "Da ficha da moto à ordem de serviço.",
+    "description": "ERP e CRM para oficinas de motocicletas. O sistema relaciona clientes, motos, peças, fornecedores e ordens de serviço.",
+    "services": "Desenvolvimento do produto, catálogo de peças e histórico das ordens de serviço.",
+    "technologies": "C#, Blazor, EF Core, PostgreSQL",
+    "publicationStatus": "em-revisao",
+    "caption": "Manual do produto",
+    "images": [
+      {
+        "file": "desktop.webp",
+        "alt": "Índice do manual do The Oficina System, com capítulos sobre a operação da oficina.",
+        "width": 1120,
+        "height": 738
+      },
+      {
+        "file": "mobile.webp",
+        "alt": "Capítulo do manual do produto em tela móvel.",
+        "width": 360,
+        "height": 780
+      }
+    ]
+  },
+  {
+    "slug": "3finances",
+    "title": "3Finances",
+    "category": "Software · SaaS",
+    "nature": "Produto próprio",
+    "status": "Em desenvolvimento",
+    "headline": "Organização financeira no dia a dia.",
+    "description": "Lançamentos, categorias de gastos e formas de pagamento alimentam as visualizações de acompanhamento financeiro.",
+    "services": "Desenvolvimento da aplicação, cadastros e acesso por conta de usuário.",
+    "technologies": "C#, Blazor Server, EF Core, Identity, PostgreSQL e SQLite",
+    "publicationStatus": "em-revisao",
+    "caption": "Boas-vindas e acesso",
+    "images": [
+      {
+        "file": "desktop.webp",
+        "alt": "Tela de boas-vindas do 3Finances com atalhos de navegação.",
+        "width": 1120,
+        "height": 630
+      },
+      {
+        "file": "login.webp",
+        "alt": "Tela de entrada do 3Finances.",
+        "width": 640,
+        "height": 360
+      }
+    ],
+    "websiteUrl": "https://threefinances.onrender.com/Account/Login?ReturnUrl=%2F"
+  }
+]

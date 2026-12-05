@@ -1,0 +1,31 @@
+<section class="portfolio" id="projetos" data-portfolio aria-labelledby="projects-title">
+  <header class="portfolio__intro container">
+    <p class="label label--rule">Portfólio</p>
+    <h2 id="projects-title" data-reveal>Projetos selecionados.</h2>
+    <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um trabalho pelo índice.</p>
+    <div class="portfolio__paths">
+      <details><summary>Índice de projetos</summary><ol>$index</ol></details>
+      <a href="#portfolio-fim">Pular portfólio</a>
+    </div>
+  </header>
+  <div class="portfolio__scene">
+    <div class="portfolio__panel">
+      <div class="container">
+        <div class="portfolio__controls" hidden>
+          <span class="label">Seleção de projetos</span>
+          <label><span class="sr-only">Escolher projeto</span><select>$options</select></label>
+          <output aria-live="polite" aria-atomic="true">01 / $total</output>
+          <button class="button button--icon" type="button" data-project-step="-1" aria-label="Projeto anterior">$previous</button>
+          <button class="button button--icon" type="button" data-project-step="1" aria-label="Próximo projeto">$next</button>
+          <a class="portfolio__skip" href="#portfolio-fim">Pular portfólio</a>
+          <div class="portfolio__progress" aria-hidden="true"></div>
+        </div>
+        <div class="portfolio__viewport">
+          <div class="portfolio__track">$cards
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span id="portfolio-fim" tabindex="-1" class="portfolio__end"><span class="sr-only">Fim do portfólio</span></span>
+</section>

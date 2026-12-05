@@ -7,6 +7,11 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __package__:
+    from .portfolio import asset_path, projects, render_portfolio
+else:
+    from portfolio import asset_path, projects, render_portfolio
+
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "tech/"}
 # A lista explícita evita que uma pasta nova ou um arquivo de trabalho entre no ZIP.
@@ -28,6 +33,7 @@ ASSETS = {
     "components/kinetic": "kinetic.css",
     "components/marquee": "marquee.css marquee.js",
     "components/study": "study.css study.js",
+    "components/portfolio": "portfolio.css portfolio.js",
 }
 
 
@@ -47,12 +53,21 @@ def pack(base_url=None):
         temp = Path(temporary.name)
     try:
         with ZipFile(temp, "w", compression=ZIP_DEFLATED) as archive:
+            for project in projects(public=True):
+                for image in project["images"]:
+                    relative = asset_path(project, image)
+                    archive.write(ROOT / relative, relative)
             for folder, names in ASSETS.items():
                 for name in names.split():
                     relative = f"{folder}/{name}"
                     archive.write(ROOT / relative, relative)
             for path, route in ROUTES.items():
                 html = (ROOT / path).read_text(encoding="utf-8")
+                if path == "index.html":
+                    html, count = re.subn(r"<!-- shared:portfolio -->.*?<!-- /shared:portfolio -->",
+                                          lambda _: render_portfolio(public=True), html, flags=re.S)
+                    if count != 1:
+                        raise ValueError("Região do portfólio ausente ou duplicada na Home.")
                 html = re.sub(r"^[ \t]*<!-- /?shared:\w+ -->\n", "", html, flags=re.M)
                 if base_url:
                     url = escape(base_url + route, quote=True)
