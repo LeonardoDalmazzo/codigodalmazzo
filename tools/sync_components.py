@@ -3,12 +3,14 @@ from pathlib import Path
 import re
 
 if __package__:
+    from .team import render_team, fragment
     from .portfolio import render_portfolio
 else:
+    from team import render_team, fragment
     from portfolio import render_portfolio
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "studio/index.html", "tech/index.html", "design-system/index.html")
+PAGES = ("index.html", "studio/index.html", "tech/index.html", "design-system/index.html", "team/index.html", "team/leonardo/index.html")
 PARTS = {
     "header": "components/header/header.html",
     "footer": "components/footer/footer.html",
@@ -25,13 +27,17 @@ def sync(page):
     def render(match):
         if match[3] == "portfolio":
             markup = render_portfolio(prefix)
+        elif match[3] == "team":
+            markup = render_team(prefix)
+        elif match[3] in ("portrait", "social"):
+            markup = fragment(match[3], prefix)
         else:
             source = (ROOT / PARTS[match[3]]).read_text(encoding="utf-8")
             markup = source.strip().replace("{{root}}", prefix)
         if page == "index.html":
             markup = markup.replace('href="index.html#', 'href="#')
         lines = [match[2], *markup.splitlines(), match[4]]
-        return "\n".join(match[1] + line for line in lines)
+        return "\n".join((match[1] + line).rstrip() for line in lines)
 
     original = path.read_text(encoding="utf-8")
     result = REGION.sub(render, original)
