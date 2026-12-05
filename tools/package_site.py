@@ -13,7 +13,8 @@ else:
     from portfolio import asset_path, projects, render_portfolio
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "tech/"}
+ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "tech/",
+          "team/index.html": "team/", "team/leonardo/index.html": "team/leonardo/"}
 # A lista explícita evita que uma pasta nova ou um arquivo de trabalho entre no ZIP.
 ASSETS = {
     "assets/fonts": "dm-sans-latin.woff2 OFL.txt",
@@ -24,6 +25,8 @@ ASSETS = {
     "scripts": "main.js",
     "scripts/core": "theme-initial.js theme.js",
     "scripts/animations": "reveal.js scroll.js",
+    "components/team": "team.css globe.svg github.svg linkedin.svg instagram.svg",
+    "assets/images/team/leonardo": "anime.webp standard.webp",
     "components/header": "header.css menu.js",
     "components/footer": "footer.css",
     "components/buttons": "buttons.css",
@@ -76,7 +79,7 @@ def pack(base_url=None):
                 archive.writestr(path, html)
             robots = "User-agent: *\nAllow: /\n"
             if base_url:
-                locations = [f"  <url><loc>{escape(base_url + route)}</loc></url>" for route in ROUTES.values()]
+                locations = [f"  <url><loc>{escape(base_url + route)}</loc></url>" for route in ROUTES.values() if not route.startswith("team/")]
                 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', *locations, '</urlset>']
                 archive.writestr("sitemap.xml", "\n".join(sitemap) + "\n")
