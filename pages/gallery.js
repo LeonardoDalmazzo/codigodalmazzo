@@ -1,24 +1,46 @@
-const studies = [
-  { file: 'toro', title: 'Toro em torção', alt: 'Escultura anelar formada por lâminas com uma torção contínua.' },
-  { file: 'onda', title: 'Onda helicoidal', alt: 'Lâminas elípticas dispostas em uma onda helicoidal.' },
-  { file: 'torre', title: 'Torre modular', alt: 'Planos quadrados sobrepostos e girados em torno de um eixo.' },
-];
-const gallery = document.querySelector('[data-gallery]');
-if (gallery) {
-  const image = gallery.querySelector('img');
+function initGallery(gallery) {
+  const stage = gallery.querySelector('.study__art');
+  const slides = [...stage.querySelector('.study__object').children];
   const controls = gallery.querySelector('.study__controls');
-  let index = 0;
-  controls.addEventListener('click', event => {
-    const button = event.target.closest('button');
+  let current = 0;
+  let requested = 0;
+
+  // Cada estudo adicional só é carregado quando o visitante o seleciona.
+  function getImage(index) {
+    const slide = slides[index];
+    if (!(slide instanceof HTMLTemplateElement)) return slide;
+    const image = slide.content.querySelector('.geometry').cloneNode(true);
+    image.setAttribute('aria-hidden', 'true');
+    slide.replaceWith(image);
+    slides[index] = image;
+    return image;
+  }
+
+  controls.addEventListener('click', async event => {
+    const button = event.target.closest('[data-step]');
     if (!button) return;
-    index = (index + Number(button.dataset.step) + studies.length) % studies.length;
-    const study = studies[index];
-    const base = new URL('../assets/images/' + study.file, import.meta.url).href;
-    image.srcset = `${base}-480.webp 480w, ${base}-960.webp 960w`;
-    image.src = base + '-960.webp';
-    image.alt = study.alt;
+    const index = (requested + Number(button.dataset.step) + slides.length) % slides.length;
+    requested = index;
+    if (index === current) return;
+    const next = getImage(index);
+    try {
+      const asset = new Image();
+      asset.src = next.querySelector('use').getAttribute('href').split('#')[0];
+      await asset.decode();
+    } catch {
+      if (requested === index) requested = current;
+      return;
+    }
+    if (index !== requested || current === index) return;
+    slides[current].classList.remove('is-current');
+    slides[current].setAttribute('aria-hidden', 'true');
+    next.removeAttribute('aria-hidden');
+    next.classList.add('is-current');
+    current = index;
     gallery.querySelector('[data-counter]').textContent = 'Estudo ' + String(index + 1).padStart(2, '0');
-    gallery.querySelector('[data-study-name]').textContent = study.title;
+    gallery.querySelector('[data-study-name]').textContent = next.dataset.title;
   });
   controls.hidden = false;
 }
+
+document.querySelectorAll('[data-gallery]').forEach(initGallery);

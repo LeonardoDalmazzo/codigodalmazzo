@@ -4,6 +4,6 @@ body { background: var(--color-background); color: var(--color-text-primary); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 a { text-underline-offset: .22em; }
 button:disabled { cursor: not-allowed; opacity: var(--muted-opacity); }
-.icon { width: var(--icon-size); height: var(--icon-size); flex: none; fill: currentColor; }
+.icon { width: var(--icon-size); height: var(--icon-size); flex: none; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
 .skip-link { position: fixed; inset: var(--space-3) auto auto var(--space-3); z-index: calc(var(--z-progress) + 1); padding: var(--space-2) var(--space-3); background: var(--color-accent); color: var(--color-accent-contrast); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }

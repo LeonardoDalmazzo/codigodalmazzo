@@ -94,10 +94,10 @@ def check_controls(page, base, internal):
     assert page.locator('.accordion details').last.evaluate('e => e.open')
     page.goto(base, wait_until="networkidle")
     page.locator('[data-step="1"]').click()
-    assert page.locator("[data-study-name]").inner_text() == "Onda helicoidal"
+    page.locator("[data-study-name]").filter(has_text="Hélice · criatividade e movimento").wait_for()
     page.locator('[data-step="-1"]').click()
     page.locator('[data-step="-1"]').click()
-    assert page.locator("[data-study-name]").inner_text() == "Torre modular"
+    page.locator("[data-study-name]").filter(has_text="Torre · estrutura e engenharia").wait_for()
     page.emulate_media(reduced_motion="no-preference")
     pause = page.locator(".marquee__toggle")
     pause.click()

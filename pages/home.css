@@ -14,6 +14,20 @@
   .about-copy { align-self: center; max-width: 56ch; color: var(--color-text-secondary); }
   .about-copy .lead { color: var(--color-text-primary); font-size: clamp(1.4rem, 2.2vw, 2.25rem); letter-spacing: -.035em; line-height: 1.25; }
   .divisions, .method, .archive-panel { background: var(--color-surface); }
+  .section.divisions { padding-block: 0; }
+  .divisions__panel { padding-block: var(--section-space); }
+  .divisions[data-pin] .divisions__panel {
+    position: sticky; top: 0; height: 100svh; padding-block: 0; display: grid; align-content: center;
+    overflow: clip; isolation: isolate;
+  }
+  .divisions[data-pin]::after { content: ''; display: block; height: 120svh; }
+  .divisions[data-pin] .division-card { overflow: visible; }
+  .divisions[data-pin] .geometry {
+    position: relative; z-index: 1;
+    transform: translate3d(var(--flight-x, 0px), var(--flight-y, 0px), 0);
+  }
+  .divisions[data-pin] .geometry use { pointer-events: all; }
+  .divisions[data-pin] .text-link { position: relative; z-index: 2; }
   .archive-panel { padding: var(--space-5); border-inline-start: 3px solid var(--color-accent); }
   .archive-panel p, .people p { max-width: 52ch; color: var(--color-text-secondary); }
   .method__list { padding: 0; margin: 0; list-style: none; counter-reset: step; }

@@ -9,3 +9,14 @@
 .card__logo { max-height: 5rem; object-fit: contain; filter: grayscale(1); }
 .card__details dt { font-weight: var(--weight-bold); }
 .card__details dd { margin-bottom: var(--space-2); color: var(--color-text-secondary); }
+
+.division-card { overflow: hidden; }
+.division-card__art { display: grid; place-items: center; width: 100%; aspect-ratio: 1.35; background: var(--color-surface); border-radius: var(--radius); }
+.division-card__art .geometry { height: 100%; width: 100%; min-height: 0; pointer-events: none; }
+.division-card h3 { font-size: clamp(1.4rem, 2.15vw, 2.25rem); }
+.division-card .division-card__concept { color: var(--color-text-primary); font-size: var(--type-small); }
+@media (hover: hover) and (pointer: fine) {
+  :root:not([data-study-touch]) .division-card:hover .geometry { color: var(--study-accent); }
+  :root .divisions[data-pin] .division-card .geometry { color: var(--study-ink); }
+  :root:not([data-study-touch]) .divisions[data-pin] .division-card[data-ink-hover] .geometry { color: var(--study-accent); }
+}
