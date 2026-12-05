@@ -10,7 +10,7 @@ if __package__:
 else:
     from check_geometry import check_flights, check_heroes, check_touch
 
-PUBLIC = ("", "studio/", "tech/")
+PUBLIC = ("", "studio/", "tech/", "team/", "team/leonardo/")
 VIEWPORTS = ((320, 640), (360, 800), (768, 1024), (1024, 768), (1440, 900), (2560, 1080))
 
 
@@ -23,7 +23,7 @@ def check_layout(page, base, routes, screenshots):
         assert page.locator("h1").count() == 1
         assert page.locator('html[lang="pt-BR"] meta[name="description"]').count() == 1
         assert page.locator('meta[property="og:title"]').count() == 1
-        assert page.locator('meta[name="robots"][content*="noindex"]').count() == int(route == "design-system/")
+        assert page.locator('meta[name="robots"][content*="noindex"]').count() == int(route == "design-system/" or route.startswith("team/"))
         ids = page.locator("[id]").evaluate_all("nodes => nodes.map(node => node.id)")
         assert len(set(ids)) == len(ids), ("IDs repetidos", route)
         assert page.evaluate("document.fonts.check('500 16px \"DM Sans\"')")
@@ -33,7 +33,7 @@ def check_layout(page, base, routes, screenshots):
             checked.add(href)
             target = urlsplit(href)
             if target.netloc != urlsplit(base).netloc:
-                assert target.scheme == "https" and page.locator(".project-card a").evaluate_all(
+                assert target.scheme == "https" and page.locator(".project-card a, .member-social a").evaluate_all(
                     "(links, url) => links.some(link => link.href === url)", href), href
                 continue  # Disponibilidade de terceiros é verificada à parte.
             assert href.startswith(base), href
@@ -46,7 +46,7 @@ def check_layout(page, base, routes, screenshots):
             page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
             page.wait_for_function("document.documentElement.scrollWidth <= window.innerWidth", timeout=2000)
             if screenshots and width in (360, 768, 1440):
-                page.screenshot(path=screenshots / f"{route.strip('/') or 'home'}-{width}.png")
+                page.screenshot(path=screenshots / f"{route.strip('/').replace('/', '-') or 'home'}-{width}.png")
     assert len(titles) == len(routes)
     print(f"{len(routes)} rotas, {len(checked)} destinos de links e {len(VIEWPORTS)} larguras verificadas.")
 

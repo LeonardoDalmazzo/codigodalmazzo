@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.7.0 — Equipe e perfis
+
+A Home apresenta os três Co-founders e dá acesso ao diretório da equipe. O perfil de Leonardo reúne formação, trajetória e links profissionais. Jader e Lucas aparecem no diretório com os perfis individuais em preparação.
+
 ## v0.6.0 — Movimento e pintura no processo criativo
 
 A Home ganha uma pausa após o encaixe dos símbolos nas divisões. A rolagem conduz as três esferas pela órbita em Serviços até os impactos nas letras de Arquitetura, Design e Código. A pintura direcional acompanha a rolagem nos dois sentidos. As páginas comerciais seguem planejadas para uma entrega futura.
