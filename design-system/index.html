@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="../components/portfolio/portfolio.css">
     <script type="module" src="../components/portfolio/portfolio.js"></script>
     <script type="module" src="../scripts/main.js"></script>
-  </head>
+  <link rel="stylesheet" href="../components/team/team.css"></head>
   <body id="topo">
     <!-- shared:header -->
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -489,7 +489,52 @@
           <h2 class="kinetic__words"><span class="kinetic__word">Ideias.</span> <span class="kinetic__word">Design.</span> <span class="kinetic__word">Código.</span></h2>
         </div>
       </section>
-    </main>
+    <section class="section container"><h2>Equipe e perfis</h2><p>O grid adapta as três identidades ao espaço disponível. O retrato alterna ao passar o cursor ou marcar o controle por toque ou teclado. A preferência por movimento reduzido desativa a transição. Perfis em preparação usam silhueta e rodapé estático nos dois temas.</p>
+<!-- shared:team -->
+<div class="member-grid" data-stagger><article class="member-card" data-shape="toro" data-reveal="fade-up">
+  <div class="member-art" data-shape="toro">
+  <img class="member-image" src="../assets/images/team/leonardo/anime.webp" alt="Leonardo ilustrado na motocicleta vermelha" width="658" height="1114" loading="lazy">
+  <img class="member-image member-photo" src="../assets/images/team/leonardo/standard.webp" alt="" width="658" height="1114" loading="lazy">
+  <label class="member-switch"><input type="checkbox"> Mostrar fotografia</label>
+</div>
+  <div class="member-info">
+    <p class="label member-identity">Development</p>
+    <h3>Leonardo Dalmazzo.</h3>
+    <strong>Co-founder</strong>
+    <p>Desenvolvedor Full Stack e profissional de TI. Cursa MBA em Marketing Digital no Instituto Infnet.</p>
+    <div class="member-tags"><span>ADS · UNIP</span><span>C# / .NET</span></div><div class="member-social">
+<a href="https://leonardodalmazzo.com/" aria-label="Portfólio de Leonardo" title="Portfólio" target="_blank" rel="noopener noreferrer"><img width="19" height="19" alt="" src="../components/team/globe.svg"></a>
+<a href="https://linkedin.com/in/leonardodalmazzo" aria-label="LinkedIn de Leonardo" title="LinkedIn" target="_blank" rel="noopener noreferrer"><img width="19" height="19" alt="" src="../components/team/linkedin.svg"></a>
+<a href="https://github.com/LeonardoDalmazzo" aria-label="GitHub de Leonardo" title="GitHub" target="_blank" rel="noopener noreferrer"><img width="19" height="19" alt="" src="../components/team/github.svg"></a>
+<a href="https://www.instagram.com/leonardodalmazzo/" aria-label="Instagram de Leonardo" title="Instagram" target="_blank" rel="noopener noreferrer"><img width="19" height="19" alt="" src="../components/team/instagram.svg"></a>
+</div>
+  </div>
+  <a class="member-action" href="../team/leonardo/">Ver perfil individual ↗</a>
+</article>
+<article class="member-card" data-shape="helice" data-reveal="fade-up">
+  <div class="member-art" data-shape="helice"><span class="member-silhouette" aria-hidden="true"></span></div>
+  <div class="member-info">
+    <p class="label member-identity">Design</p>
+    <h3>Jader.</h3>
+    <strong>Co-founder</strong>
+    <p>Formação e trajetória serão compartilhadas após a revisão do perfil.</p>
+
+  </div>
+  <span class="member-action">Perfil em preparação</span>
+</article>
+<article class="member-card" data-shape="torre" data-reveal="fade-up">
+  <div class="member-art" data-shape="torre"><span class="member-silhouette" aria-hidden="true"></span></div>
+  <div class="member-info">
+    <p class="label member-identity">Tech</p>
+    <h3>Lucas.</h3>
+    <strong>Co-founder</strong>
+    <p>Formação e trajetória serão compartilhadas após a revisão do perfil.</p>
+
+  </div>
+  <span class="member-action">Perfil em preparação</span>
+</article></div>
+<!-- /shared:team -->
+<a href="../team/leonardo/">Ver composição do perfil</a><p>Para cadastrar um membro, atualize o registro em <code>tools/team.py</code>, associe a geometria e inclua os retratos transparentes em <code>assets/images/team/</code>. Crie a rota a partir do perfil de Leonardo, revise os metadados e conteúdos e cadastre a página em <code>tools/sync_components.py</code>. Execute esse script para atualizar o HTML. Habilite o link e inclua a rota e os assets no empacotamento quando o perfil estiver pronto.</p></section></main>
     <!-- shared:footer -->
     <footer class="site-footer">
       <div class="container">
