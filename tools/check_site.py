@@ -5,6 +5,11 @@ from urllib.parse import urljoin, urlsplit
 
 from playwright.sync_api import sync_playwright
 
+if __package__:
+    from .check_geometry import check_flights, check_heroes, check_touch
+else:
+    from check_geometry import check_flights, check_heroes, check_touch
+
 PUBLIC = ("", "studio/", "tech/")
 VIEWPORTS = ((320, 640), (360, 800), (768, 1024), (1024, 768), (1440, 900), (2560, 1080))
 
@@ -27,6 +32,10 @@ def check_layout(page, base, routes, screenshots):
                 continue
             checked.add(href)
             target = urlsplit(href)
+            if target.netloc != urlsplit(base).netloc:
+                assert target.scheme == "https" and page.locator(".project-card a").evaluate_all(
+                    "(links, url) => links.some(link => link.href === url)", href), href
+                continue  # Disponibilidade de terceiros é verificada à parte.
             assert href.startswith(base), href
             response = page.request.get(href.split("#")[0])
             assert response.ok, href
@@ -64,6 +73,59 @@ def check_motion(page, base, width, height):
     assert scene.locator(".kinetic__panel").evaluate("e => getComputedStyle(e).position") == "static"
     assert page.locator(".marquee__toggle").is_hidden()
     page.emulate_media(reduced_motion="no-preference")
+
+
+def check_portfolio(page, base):
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(base, wait_until="networkidle")
+    section = page.locator("[data-portfolio]")
+    cards = section.locator(".project-card")
+    count = cards.count()
+    if count < 2:  # O pacote pode ter apenas um trabalho autorizado ou nenhum.
+        return
+    track = section.locator(".portfolio__track")
+    controls = section.locator(".portfolio__controls")
+    controls.wait_for()
+    assert controls.locator("option").count() == count
+    bounds = track.evaluate("""node => {
+      const scene = node.closest('.portfolio__scene');
+      return [scene.getBoundingClientRect().top + scrollY, node.scrollWidth - node.parentNode.clientWidth];
+    }""")
+    start, distance = bounds
+    for progress in (0, .36, 1, .36, 0):
+        page.evaluate("y => scrollTo({top:y, behavior:'instant'})", start + distance * progress)
+        page.wait_for_function("""x => Math.abs(parseFloat(document.querySelector('.portfolio__track')
+          .style.getPropertyValue('--portfolio-x')) + x) <= 2""", arg=distance * progress)
+        assert abs(section.locator(".portfolio__panel").bounding_box()["y"]) <= 2
+        fraction = controls.evaluate("e => Number(e.style.getPropertyValue('--portfolio-progress'))")
+        assert abs(fraction - (1 + progress * (count - 1)) / count) < .002
+    controls.locator('[data-project-step="1"]').press("Enter")
+    assert controls.locator("select").input_value() == "1"
+    controls.locator('[data-project-step="-1"]').press("Space")
+    assert controls.locator("select").input_value() == "0"
+    controls.locator("select").select_option(str(count - 1))
+    assert controls.locator("output").inner_text() == f"{count:02} / {count:02}"
+    assert controls.locator('[data-project-step="1"]').get_attribute("aria-disabled") == "true"
+    assert abs(cards.last.bounding_box()["x"] - track.locator("..").bounding_box()["x"]) <= 2
+    page.evaluate("y => scrollTo({top:y, behavior:'instant'})", start + distance + 100)
+    assert section.locator(".portfolio__panel").bounding_box()["y"] < -95
+    contents = section.locator("details")
+    contents.locator("summary").press("Enter")
+    contents.locator("a").nth(1).press("Enter")
+    assert controls.locator("select").input_value() == "1"
+    assert cards.nth(1).evaluate("e => e === document.activeElement")
+    controls.locator(".portfolio__skip").press("Enter")
+    page.wait_for_function("document.activeElement.id === 'portfolio-fim'")
+    page.emulate_media(reduced_motion="reduce")
+    controls.wait_for(state="hidden")
+    assert section.get_attribute("data-pinned") is None
+    assert cards.last.bounding_box()["y"] > cards.first.bounding_box()["y"]
+    assert not track.locator('a[tabindex="-1"]').count()
+    page.emulate_media(reduced_motion="no-preference")
+    page.set_viewport_size({"width": 390, "height": 780})
+    controls.wait_for(state="hidden")
+    assert cards.last.bounding_box()["y"] > cards.first.bounding_box()["y"]
+    print(f"Portfólio com {count} fichas: rolagem reversível, saída, controles, índice, teclado e lista móvel verificados.")
 
 
 def check_controls(page, base, internal):
@@ -133,6 +195,11 @@ def run(base, channel, internal, screenshots=None):
         page.on("console", lambda msg: issues.append(msg.text) if msg.type == "error" else None)
         page.on("response", lambda res: issues.append(f"{res.status} {res.url}") if res.status >= 400 else None)
         check_layout(page, base, routes, screenshots)
+        check_heroes(page, base)
+        check_flights(page, base)
+        check_touch(browser, base)
+        print("Geometrias: inclinação, cores por tema, trajetórias, sobreposição, cursor parado, toque e encaixe verificados.")
+        check_portfolio(page, base)
         for width, height in ((360, 800), (1440, 900)):
             check_motion(page, base, width, height)
         check_controls(page, base, internal)
@@ -142,6 +209,20 @@ def run(base, channel, internal, screenshots=None):
             static_page.goto(urljoin(base, route))
             assert static_page.locator("h1").is_visible()
             assert static_page.locator("footer nav a").first.is_visible()
+            if not route:
+                assert static_page.locator("#divisoes").get_attribute("data-pin") is None
+                uses = static_page.locator("#divisoes .geometry use")
+                assert uses.count() == 3 and uses.evaluate_all("nodes => nodes.every(e => e.getBBox().width > 0)")
+            articles = static_page.locator(".project-card")
+            if articles.count():
+                assert static_page.locator(".portfolio__controls").is_hidden()
+                assert articles.count() == static_page.locator(".portfolio__paths ol a").count()
+                for article in articles.all():
+                    assert article.locator("h3").is_visible()
+                    for image in article.locator("img").all():
+                        assert image.get_attribute("alt")
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("e => e.decode()")
             assert static_page.locator("body").evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(11, 11, 11)"
             static_page.locator(".site-menu summary").click()
             assert static_page.locator(".site-menu__panel a").first.is_visible()
