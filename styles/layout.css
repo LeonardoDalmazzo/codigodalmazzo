@@ -1,0 +1,10 @@
+.container { width: min(calc(100% - var(--gutter) * 2), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-space); }
+.section + .section { border-top: var(--line) solid var(--color-border); }
+.section-head { display: grid; align-content: start; gap: var(--space-3); margin-bottom: var(--space-6); }
+.split, .card-grid { display: grid; gap: var(--space-5); }
+.split > *, .card-grid > * { min-width: 0; }
+@media (min-width: 48rem) {
+  .split { grid-template-columns: 1fr 1.3fr; gap: min(9vw, 9rem); }
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+}

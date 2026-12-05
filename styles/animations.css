@@ -1,0 +1,11 @@
+.page-progress { position: fixed; inset: 0 0 auto; height: 2px; background: var(--color-accent); z-index: var(--z-progress); transform-origin: left; transform: scaleX(var(--reading-progress, 0)); pointer-events: none; }
+@keyframes arrive { from { opacity: 0; transform: translateY(.2em); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  [data-arrive] { animation: arrive var(--motion-duration-normal) var(--motion-easing-default) backwards; animation-delay: var(--arrival-delay, 0ms); }
+  [data-reveal].is-entering { animation: arrive var(--motion-duration-normal) var(--motion-easing-default) backwards; animation-delay: var(--stagger-delay,0ms); }
+  [data-reveal]:focus-within { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
+}

@@ -1,0 +1,20 @@
+@layer components, pages;
+@import url("../components/tables/table.css") layer(components);
+@import url("../components/modal/dialog.css") layer(components);
+@layer pages {
+  .catalog h1 { font-size: var(--type-hero); }
+  .catalog h3 { margin-top: var(--space-6); }
+  .catalog h4 { font-size: var(--type-lead); }
+  .catalog :is(.card,dialog) h3 { margin-top: 0; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 11rem),1fr)); gap: var(--space-3); }
+  .swatch { display: grid; gap: var(--space-1); }
+  .swatch i { display: block; height: 4.5rem; background: var(--sample); border: var(--line) solid var(--color-border); }
+  .catalog code { font: var(--type-label)/1.5 var(--font-family-mono); }
+  .token-list p, .spacing, .catalog-icons span { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+  .token-list p { padding-block: var(--space-2); border-bottom: var(--line) solid var(--color-border); }
+  .token-list p span { line-height: 1.15; letter-spacing: -.055em; }
+  .spacing span { display: grid; gap: var(--space-2); }
+  .spacing i { display: block; height: 1rem; background: var(--color-accent); }
+  .surface-demo { padding: var(--space-4); width: fit-content; border: var(--line) solid var(--color-border); box-shadow: var(--shadow); border-radius: var(--radius); }
+  .catalog-icons span { border: var(--line) solid var(--color-border); padding: var(--space-2); }
+}

@@ -1,0 +1,23 @@
+# Histórico de versões
+
+## v0.5.0 — Portfolio & Team
+
+Primeira versão consolidada na `main`. A fundação e a skill já estavam integradas à `develop` em `05405eb`. Os marcos abaixo organizam as entregas por assunto. A primeira tag do repositório é `v0.5.0`.
+
+| Marco de referência | Entrega presente nesta versão |
+| --- | --- |
+| v0.1.0 — Foundation | Home, Studio, Tech e Design System interno. Componentes Vanilla, temas claro e escuro, navegação responsiva, briefing para download e empacotamento estático. |
+| v0.2.0 — Technical Review | Skill do projeto e referências técnicas em `2470a35`, documentação de manutenção, testes de navegador e sprite local do Lucide com licença. O repositório chegou à consolidação sem um `AGENTS.md` na raiz. |
+| v0.3.0 — Brand Identity | Assinatura gráfica compartilhada pelo cabeçalho, rodapé e favicon. Toro, Hélice e Torre identificam as divisões. A tipografia DM Sans veio da fundação. |
+| v0.4.0 — Visual Experience | Menu editorial, reação ao cursor nos três heroes, cor por hover e entrada das geometrias por rolagem reversível. As formas encaixam nos cards durante a fixação temporária do painel. Há apresentação estática para movimento reduzido. |
+| v0.5.0 — Portfolio & Team | Portfólio editorial com seis fichas reais, doze capturas, navegação por rolagem e teclado e conteúdo disponível sem JavaScript. O Design System demonstra o componente em uso. |
+
+### Escopo parcial e publicação
+
+As seis fichas estão em revisão. O ZIP público exclui seus textos e imagens até aprovação individual. A seleção distingue experiência dos colaboradores, serviço próprio e produtos em desenvolvimento. A apresentação de clientes e colaboradores e as páginas individuais de estudo de caso permanecem pendentes. As estruturas de página reservadas a esses conteúdos já fazem parte da Home.
+
+Esta versão registra uma base de desenvolvimento validada antes do lançamento público. A animação contínua entre Nossas divisões, Serviços e Processo criativo fica para um experimento independente.
+
+### Próximos marcos previstos
+
+v0.6.0 — Commercial Pages · v0.7.0 — Lead Generation · v0.8.0 — SEO & Analytics · v0.9.0 — Release Candidate · v1.0.0 — Public Launch. O escopo pode evoluir nas versões seguintes.

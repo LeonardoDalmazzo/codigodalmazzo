@@ -1,0 +1,10 @@
+.brief-form__fields { border: 0; display: grid; gap: var(--space-3); padding: 0; margin: 0; min-width: 0; }
+.brief-form__fields label { display: grid; align-content: start; gap: var(--space-1); font-size: var(--type-small); font-weight: var(--weight-bold); }
+.brief-form__fields :is(input,select,textarea) { width: 100%; min-width: 0; padding: .72em .85em; border: var(--line) solid var(--color-control-border); border-radius: var(--radius); background: var(--color-background); font: inherit; font-weight: 400; }
+.brief-form__fields textarea { resize: vertical; }
+.brief-form__fields button { justify-self: start; }
+.brief-form p { color: var(--color-text-secondary); }
+@media (min-width: 38rem) {
+  .brief-form__fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .field-wide { grid-column: 1 / -1; }
+}

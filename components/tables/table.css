@@ -1,0 +1,4 @@
+.data-table { width: 100%; border-collapse: collapse; text-align: start; }
+.data-table caption { text-align: start; padding-block: var(--space-2); }
+.data-table :is(th, td) { text-align: start; padding: var(--space-2); border-bottom: var(--line) solid var(--color-border); }
+.data-table thead { background: var(--color-surface); }

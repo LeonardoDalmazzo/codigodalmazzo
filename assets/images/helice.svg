@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" color="#111">
+  <title>Hélice · criatividade e movimento</title>
+  <g id="lines" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <ellipse cx="230.80" cy="73.00" rx="103.00" ry="41.00" transform="rotate(-25.00 230.80 73.00)"/>
+    <ellipse cx="237.97" cy="80.97" rx="102.79" ry="40.88" transform="rotate(-22.13 237.97 80.97)"/>
+    <ellipse cx="245.21" cy="88.94" rx="102.16" ry="40.54" transform="rotate(-19.31 245.21 88.94)"/>
+    <ellipse cx="252.26" cy="96.91" rx="101.15" ry="39.99" transform="rotate(-16.62 252.26 96.91)"/>
+    <ellipse cx="258.83" cy="104.88" rx="99.78" ry="39.24" transform="rotate(-14.09 258.83 104.88)"/>
+    <ellipse cx="264.69" cy="112.84" rx="98.11" ry="38.33" transform="rotate(-11.79 264.69 112.84)"/>
+    <ellipse cx="269.59" cy="120.81" rx="96.21" ry="37.30" transform="rotate(-9.73 269.59 120.81)"/>
+    <ellipse cx="273.35" cy="128.78" rx="94.15" ry="36.17" transform="rotate(-7.97 273.35 128.78)"/>
+    <ellipse cx="275.84" cy="136.75" rx="92.00" ry="35.00" transform="rotate(-6.50 275.84 136.75)"/>
+    <ellipse cx="276.94" cy="144.72" rx="89.85" ry="33.83" transform="rotate(-5.34 276.94 144.72)"/>
+    <ellipse cx="276.63" cy="152.69" rx="87.79" ry="32.70" transform="rotate(-4.48 276.63 152.69)"/>
+    <ellipse cx="274.91" cy="160.66" rx="85.89" ry="31.67" transform="rotate(-3.91 274.91 160.66)"/>
+    <ellipse cx="271.85" cy="168.62" rx="84.22" ry="30.76" transform="rotate(-3.59 271.85 168.62)"/>
+    <ellipse cx="267.56" cy="176.59" rx="82.85" ry="30.01" transform="rotate(-3.49 267.56 176.59)"/>
+    <ellipse cx="262.22" cy="184.56" rx="81.84" ry="29.46" transform="rotate(-3.56 262.22 184.56)"/>
+    <ellipse cx="256.02" cy="192.53" rx="81.21" ry="29.12" transform="rotate(-3.75 256.02 192.53)"/>
+    <ellipse cx="249.20" cy="200.50" rx="81.00" ry="29.00" transform="rotate(-4.00 249.20 200.50)"/>
+    <ellipse cx="242.03" cy="208.47" rx="81.21" ry="29.12" transform="rotate(-4.25 242.03 208.47)"/>
+    <ellipse cx="234.79" cy="216.44" rx="81.84" ry="29.46" transform="rotate(-4.44 234.79 216.44)"/>
+    <ellipse cx="227.74" cy="224.41" rx="82.85" ry="30.01" transform="rotate(-4.51 227.74 224.41)"/>
+    <ellipse cx="221.17" cy="232.38" rx="84.22" ry="30.76" transform="rotate(-4.41 221.17 232.38)"/>
+    <ellipse cx="215.31" cy="240.34" rx="85.89" ry="31.67" transform="rotate(-4.09 215.31 240.34)"/>
+    <ellipse cx="210.41" cy="248.31" rx="87.79" ry="32.70" transform="rotate(-3.52 210.41 248.31)"/>
+    <ellipse cx="206.65" cy="256.28" rx="89.85" ry="33.83" transform="rotate(-2.66 206.65 256.28)"/>
+    <ellipse cx="204.16" cy="264.25" rx="92.00" ry="35.00" transform="rotate(-1.50 204.16 264.25)"/>
+    <ellipse cx="203.06" cy="272.22" rx="94.15" ry="36.17" transform="rotate(-0.03 203.06 272.22)"/>
+    <ellipse cx="203.37" cy="280.19" rx="96.21" ry="37.30" transform="rotate(1.73 203.37 280.19)"/>
+    <ellipse cx="205.09" cy="288.16" rx="98.11" ry="38.33" transform="rotate(3.79 205.09 288.16)"/>
+    <ellipse cx="208.15" cy="296.12" rx="99.78" ry="39.24" transform="rotate(6.09 208.15 296.12)"/>
+    <ellipse cx="212.44" cy="304.09" rx="101.15" ry="39.99" transform="rotate(8.62 212.44 304.09)"/>
+    <ellipse cx="217.78" cy="312.06" rx="102.16" ry="40.54" transform="rotate(11.31 217.78 312.06)"/>
+    <ellipse cx="223.98" cy="320.03" rx="102.79" ry="40.88" transform="rotate(14.13 223.98 320.03)"/>
+    <ellipse cx="230.80" cy="328.00" rx="103.00" ry="41.00" transform="rotate(17.00 230.80 328.00)"/>
+  </g>
+</svg>
