@@ -1,0 +1,27 @@
+.ink-layer { position: fixed; inset: 0; overflow: clip; pointer-events: none; z-index: 3; }
+.ink-carrier { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.ink-carrier .geometry, .ink-ball { position: absolute; translate: -50% -50%; }
+.ink-ball { width: var(--diameter); height: var(--diameter); border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / .65), transparent 28%), var(--study-accent); box-shadow: inset -2px -2px 3px rgb(0 0 0 / .18); }
+.ink-spray { position: absolute; font-size: var(--diameter); color: var(--study-accent); }
+[data-shape="helice"] > .ink-spray { transform: rotate(-90deg); }
+[data-shape="toro"] > .ink-spray { transform: rotate(180deg); }
+.ink-crown { position: absolute; width: 4em; height: 4em; left: -2em; top: -2em; fill: currentColor; opacity: var(--fan-opacity); transform: scale(var(--fan-width),var(--fan-height)); }
+.ink-drop {
+  position: absolute; width: calc(var(--size) * .68); height: var(--size); translate: -50% -50%;
+  border-radius: 65% 55% 60% 45%; background: currentColor; opacity: var(--drop-opacity);
+  transform: rotate(var(--angle)) translateY(calc(var(--reach) * var(--eject))) scaleY(var(--stretch));
+}
+.ink-departed .division-card .geometry { opacity: 0; }
+[data-ink-story] .kinetic__word { position: relative; }
+.ink-fill { position: absolute; inset: 0; color: var(--study-accent); clip-path: inset(100%); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 28rem) {
+  .kinetic-enabled [data-ink-ready] { --ink-paint: 75svh; --ink-hold: 30svh; height: auto; }
+  .kinetic-enabled [data-ink-ready]::after {
+    content: ''; display: block; box-sizing: content-box; height: var(--ink-paint);
+    padding-top: calc(var(--kinetic-travel) * var(--ink-alignment)); padding-bottom: var(--ink-hold);
+  }
+}
+[data-ink-aligned] .kinetic__word, [data-ink-measuring] .kinetic__word { transform: none !important; opacity: 1 !important; }
+@media (max-width: 40rem) {
+  [data-ink-story] .kinetic__word:first-child { font-size: min(1em, 12vw); }
+}
