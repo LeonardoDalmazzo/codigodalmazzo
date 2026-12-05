@@ -17,4 +17,6 @@
 .division-card .division-card__concept { color: var(--color-text-primary); font-size: var(--type-small); }
 @media (hover: hover) and (pointer: fine) {
   :root:not([data-study-touch]) .division-card:hover .geometry { color: var(--study-accent); }
+  :root .divisions[data-pin] .division-card .geometry { color: var(--study-ink); }
+  :root:not([data-study-touch]) .divisions[data-pin] .division-card[data-ink-hover] .geometry { color: var(--study-accent); }
 }
