@@ -36,30 +36,30 @@
     <header class="site-header">
       <div class="container site-header__row">
         <a class="brand" href="index.html" aria-label="codigodalmazzo, início"><img class="brand__mark" src="assets/icons/site.svg" width="64" height="64" alt=""><span>codigo<strong>dalmazzo</strong></span></a>
-        <nav class="primary-nav" aria-label="Navegação principal">
-          <a href="#inicio">Início</a>
-          <a href="#sobre">Sobre nós</a>
-          <a href="#servicos">Serviços</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#divisoes">Divisões</a>
-        </nav>
         <div class="site-header__actions">
           <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-label="Tema escuro" title="Alternar tema" aria-pressed="false" hidden><svg class="icon theme-toggle__moon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#moon"></use></svg><svg class="icon theme-toggle__sun" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#sun"></use></svg></button>
-          <a class="button button--small header-contact" href="#contato">Contato <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
           <details class="site-menu">
-            <summary class="button button--icon" aria-label="Menu de navegação"><svg class="icon menu-open" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#menu"></use></svg><svg class="icon menu-close" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#x"></use></svg></summary>
+            <summary class="button site-menu__trigger" aria-label="Menu de navegação"><span>Menu</span><svg class="icon menu-open" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#menu"></use></svg><svg class="icon menu-close" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#x"></use></svg></summary>
             <nav class="site-menu__panel" aria-label="Menu completo">
-              <a href="#inicio">Início</a>
-              <a href="#sobre">Sobre nós</a>
-              <a href="#servicos">Serviços</a>
-              <a href="#projetos">Projetos</a>
-              <a href="#clientes">Clientes</a>
-              <a href="#colaboradores">Colaboradores</a>
-              <a href="#divisoes">Divisões</a>
-              <a href="#contato">Contato</a>
-              <div class="site-menu__divisions">
-                <a href="studio/">Studio <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
-                <a href="tech/">Tech <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
+              <div class="container site-menu__layout">
+                <div class="site-menu__index">
+                  <p class="label">Institucional</p>
+                  <a href="#inicio">Início</a>
+                  <a href="#sobre">Sobre nós</a>
+                  <a href="#servicos">Serviços</a>
+                  <a href="#projetos">Projetos</a>
+                </div>
+                <div class="site-menu__divisions">
+                  <p class="label">Divisões</p>
+                  <a href="studio/"><span>Studio<small>Marketing e produção criativa</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                  <a href="tech/"><span>Tech<small>Infraestrutura e suporte</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                </div>
+                <div class="site-menu__secondary">
+                  <a href="#divisoes">Todas as divisões</a>
+                  <a href="#clientes">Clientes</a>
+                  <a href="#colaboradores">Colaboradores</a>
+                  <a href="#contato">Contato</a>
+                </div>
               </div>
             </nav>
           </details>
