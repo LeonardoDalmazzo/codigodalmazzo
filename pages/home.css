@@ -13,7 +13,7 @@
   .hero__scroll .icon { --icon-size: .85rem; }
   .about-copy { align-self: center; max-width: 56ch; color: var(--color-text-secondary); }
   .about-copy .lead { color: var(--color-text-primary); font-size: clamp(1.4rem, 2.2vw, 2.25rem); letter-spacing: -.035em; line-height: 1.25; }
-  .divisions, .method, .archive-panel { background: var(--color-surface); }
+  .divisions, .archive-panel { background: var(--color-surface); }
   .section.divisions { padding-block: 0; }
   .divisions__panel { padding-block: var(--section-space); }
   .divisions[data-pin] .divisions__panel {

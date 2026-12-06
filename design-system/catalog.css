@@ -16,5 +16,13 @@
   .spacing span { display: grid; gap: var(--space-2); }
   .spacing i { display: block; height: 1rem; background: var(--color-accent); }
   .surface-demo { padding: var(--space-4); width: fit-content; border: var(--line) solid var(--color-border); box-shadow: var(--shadow); border-radius: var(--radius); }
+  .cut-samples {
+    --section-cut-depth: var(--space-4);
+    --surface-inset: var(--space-5);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-3);
+    text-align: center;
+  }
   .catalog-icons span { border: var(--line) solid var(--color-border); padding: var(--space-2); }
 }

@@ -1,6 +1,27 @@
 .container { width: min(calc(100% - var(--gutter) * 2), var(--container)); margin-inline: auto; }
 .section { padding-block: var(--section-space); }
 .section + .section { border-top: var(--line) solid var(--color-border); }
+.section-surface {
+  --cut-top: 0px;
+  --cut-bottom: 0px;
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(var(--surface-inset, var(--section-space)) + var(--cut-top) / 2)
+                 calc(var(--surface-inset, var(--section-space)) + var(--cut-bottom) / 2);
+}
+.section-surface[data-cut~="top"] { --cut-top: var(--section-cut-depth); border-top: 0; }
+.section-surface[data-cut~="bottom"] { --cut-bottom: var(--section-cut-depth); }
+.section-surface[data-cut~="bottom"] + .section { border-top: 0; }
+.section-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--surface-fill, var(--color-surface));
+  clip-path: polygon(0 var(--cut-top), 100% 0, 100% calc(100% - var(--cut-bottom)), 0 100%);
+  transform: scaleX(var(--surface-direction, 1));
+}
 .section-head { display: grid; align-content: start; gap: var(--space-3); margin-bottom: var(--space-6); }
 .split, .card-grid { display: grid; gap: var(--space-5); }
 .split > *, .card-grid > * { min-width: 0; }

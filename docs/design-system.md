@@ -18,6 +18,14 @@ O tema segue o sistema até a primeira escolha manual. O botão indica o estado 
 
 ## Recursos gráficos
 
+### Recortes de seção
+
+A classe `.section-surface` pinta o fundo em um pseudo-elemento. Sem atributos, a superfície é retangular. Use `data-cut="top"`, `data-cut="bottom"` ou `data-cut="top bottom"` para escolher as extremidades. A Metodologia aplica o último formato à seção de largura total e usa o contêiner interno para alinhar as duas colunas.
+
+O token `--section-cut-depth` limita o desnível entre 1,25 e 6 rem. Cada extremidade inclinada recebe metade desse desnível como espaço adicional. Para personalizar uma instância, ajuste a profundidade, o recuo de base (`--surface-inset`) ou a cor (`--surface-fill`). Para inverter a diagonal ascendente, use `--surface-direction: -1`. [Exemplos no catálogo](../design-system/index.html#recortes)
+
+### Tipografia e ícones
+
 A família DM Sans está hospedada localmente, com o subconjunto latino e a licença em `assets/fonts/`. Os ícones de interface usam os desenhos do Lucide 0.468.0. O sprite local em `assets/icons/lucide.svg` funciona com HTML estático. A classe `.icon` herda a cor de `currentColor` e aplica os tokens `--icon-size` e `--icon-stroke`. As licenças acompanham o pacote em `assets/icons/LICENSE.txt`. [Lucide Icons](https://lucide.dev/icons/)
 
 ## Formas de identificação

@@ -46,6 +46,7 @@
   --space-6: 3rem;
   --space-7: 4rem;
   --section-space: clamp(3.75rem, 7vw, 8rem);
+  --section-cut-depth: clamp(1.25rem, 4.2vw, 6rem);
   --gutter: clamp(1.1rem, 5vw, 6rem);
   --container: 96rem;
   --radius: .25rem;
