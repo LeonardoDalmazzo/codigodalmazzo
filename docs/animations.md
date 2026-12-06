@@ -5,7 +5,7 @@
 | Abertura | `data-arrive` aplica opacidade e deslocamento vertical curto. `--arrival-delay` escalona as linhas do título. |
 | Entrada na viewport | `data-reveal` usa IntersectionObserver e executa uma entrada por elemento. Um contêiner `data-stagger` acrescenta um intervalo de 70 ms entre os filhos diretos. O conteúdo começa visível no HTML. |
 | Leitura da página | A barra fixa usa `scaleX` com o progresso entre o topo e o fim do documento. |
-| Faixa de especialidades | Duas cópias de largura igual permitem repetir o percurso sem salto. A cópia adicional fica oculta para leitores de tela. A pausa é um botão nativo; fora da viewport, o observer suspende a animação. |
+| Faixa de especialidades | A faixa sobe da esquerda para a direita e a inclinação varia de −5° a −2°. Dois grupos de largura igual percorrem a diagonal a 42 px/s. A cópia fica oculta para leitores de tela. |
 | Composição cinética | O painel usa `position: sticky`. As palavras convergem com deslocamento, rotação, escala e opacidade até 38% do percurso. Permanecem alinhadas até 66% e depois se dispersam. A rolagem inversa percorre a mesma sequência. |
 | Estudos geométricos | Na Home, no Studio e na Tech, o mesmo módulo inclina o SVG em perspectiva sobre a moldura fixa. Os botões da Home trocam os estudos com uma fusão de opacidade. O hover revela a cor das linhas em 320 ms. |
 | Nossas divisões | Quando as três colunas cabem na viewport, o percurso original ocupa 120svh. O Toro desce da direita entre 10% e 70%, a Hélice sobe entre 20% e 80% e a Torre vem da esquerda entre 30% e 90% desse percurso. O painel permanece fixo por mais 40svh, ajustáveis em `--division-hold` de `pages/home.css`. |

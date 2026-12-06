@@ -10,7 +10,7 @@ Verificação local em 4 de dezembro de 2026, com servidor HTTP restrito ao ende
 | Conferência visual | Inspeção das capturas das quatro rotas em 360, 768 e 1440 px. Revisão da abertura, divisões, formulário e cena cinética também no tema escuro. |
 | Teclado | Link de salto, menu com Enter, saída por Escape e retorno de foco, navegação por âncora, accordion e diálogo do catálogo. |
 | Temas | Tema escuro preservado ao mudar de página e recarregar. Preferência do sistema respeitada. Alternância funcional em sessão com armazenamento bloqueado. |
-| Movimento | Progresso, convergência, pausa central e dispersão nos dois sentidos, em desktop e celular. Pausa manual da faixa e layout estático com movimento reduzido. |
+| Movimento | Progresso, convergência, pausa central e dispersão nos dois sentidos, em desktop e celular. Faixa contínua e layout estático com movimento reduzido. |
 | Conteúdo sem JavaScript | Títulos, conteúdo institucional, menu nativo e links do rodapé disponíveis nas quatro rotas. Tema escuro automático confirmado. |
 | Interações | Troca de estudos geométricos nos dois sentidos. Formulário valida mensagem obrigatória e gera download com o texto digitado. |
 | Pacote | Integridade do ZIP conferida. 44 arquivos públicos, com três documentos HTML. Testes das três rotas extraídas em uma subpasta, com 28 destinos de links. |
