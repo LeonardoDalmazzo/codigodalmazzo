@@ -21,9 +21,9 @@ A página `Leonardo-Dalmazzo/projects.html` foi usada para conferir descrições
 
 - `components/portfolio/card.html` compõe cada artigo. A primeira imagem ocupa a moldura principal. Uma segunda captura vertical entra na moldura de celular, e uma segunda captura horizontal entra como detalhe. As cores das interfaces são preservadas.
 - `components/portfolio/portfolio.html` reúne a introdução, o índice, o atalho para o fim, a área de leitura e os controles. `portfolio.css` usa os tokens de tema existentes. As fichas alternam texto e imagem em desktops e passam para uma coluna em telas estreitas.
-- `portfolio.js` ativa a cena sticky a partir de 60 rem de largura e 38 rem de altura, quando a composição cabe na janela e a preferência de movimento permite. A distância percorrida corresponde à largura da faixa que excede a área visível. A seleção, o contador, a barra e o parallax dos mockups acompanham a posição do documento nos dois sentidos.
-- Os botões e o seletor nativo deslocam a página para o projeto escolhido e aceitam teclado. O índice também funciona na leitura vertical. O atalho “Pular portfólio” leva ao fim da seção. A entrada do título usa o módulo de reveal compartilhado.
-- Em movimento reduzido, telas menores ou sem JavaScript, os artigos permanecem em fluxo normal. Uma seleção pública com um único projeto também usa esse modo.
+- A rolagem vertical percorre a faixa horizontal e libera o painel após o último projeto. Nas telas compactas, cada ficha mostra o título, a prévia e um botão para abrir os detalhes.
+- Os botões e o seletor deslocam a página para o projeto escolhido e aceitam teclado. Na Home, “Pular portfólio” leva diretamente a Colaboradores.
+- Com movimento reduzido ou sem JavaScript, o índice leva às fichas completas. Em telas compactas, elas também podem ser percorridas com um gesto horizontal nativo.
 
 ## Cadastrar um projeto
 

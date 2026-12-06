@@ -193,10 +193,10 @@
         <header class="portfolio__intro container">
           <p class="label label--rule">Portfólio</p>
           <h2 id="projects-title" data-reveal>Projetos selecionados.</h2>
-          <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um trabalho pelo índice.</p>
+          <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um projeto.</p>
           <div class="portfolio__paths">
             <details><summary>Índice de projetos</summary><ol><li><a href="#projeto-loctubo">LocTubo</a></li><li><a href="#projeto-arya-mecanica">Aryá Mecânica</a></li><li><a href="#projeto-sandra-barreto">Podologia Sandra Barreto</a></li><li><a href="#projeto-hospedagem-gerenciada">Hospedagem gerenciada</a></li><li><a href="#projeto-the-oficina-system">The Oficina System</a></li><li><a href="#projeto-3finances">3Finances</a></li></ol></details>
-            <a href="#portfolio-fim">Pular portfólio</a>
+            <a href="#colaboradores">Pular portfólio</a>
           </div>
         </header>
         <div class="portfolio__scene">
@@ -208,7 +208,7 @@
                 <output aria-live="polite" aria-atomic="true">01 / 06</output>
                 <button class="button button--icon" type="button" data-project-step="-1" aria-label="Projeto anterior"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-left"></use></svg></button>
                 <button class="button button--icon" type="button" data-project-step="1" aria-label="Próximo projeto"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></button>
-                <a class="portfolio__skip" href="#portfolio-fim">Pular portfólio</a>
+                <a class="portfolio__skip" href="#colaboradores">Pular portfólio</a>
                 <div class="portfolio__progress" aria-hidden="true"></div>
               </div>
               <div class="portfolio__viewport">
@@ -226,6 +226,7 @@
                       </div>
                       <figcaption>Catálogo e landing page de andaimes</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Do catálogo ao orçamento de obra.</p>
                       <p class="project-card__description">Busca por equipamento, filtros por aplicação e orçamento pelo WhatsApp conectam o catálogo de locação às páginas de campanha.</p>
@@ -249,6 +250,7 @@
                       </div>
                       <figcaption>Site da oficina</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Uma oficina de motos em primeiro plano.</p>
                       <p class="project-card__description">Fotografia da oficina, serviços e galeria de trabalhos conduzem o visitante até o formulário de contato.</p>
@@ -272,6 +274,7 @@
                       </div>
                       <figcaption>Site do consultório</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Da busca local ao agendamento.</p>
                       <p class="project-card__description">Páginas de tratamentos, guias e conteúdo por região aproximam a busca por podologia no Campo Belo do contato pelo WhatsApp.</p>
@@ -295,6 +298,7 @@
                       </div>
                       <figcaption>Página do serviço</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Depois que o site entra no ar.</p>
                       <p class="project-card__description">A página reúne planos, condições e perguntas frequentes sobre a operação de um website.</p>
@@ -318,6 +322,7 @@
                       </div>
                       <figcaption>Manual do produto</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Da ficha da moto à ordem de serviço.</p>
                       <p class="project-card__description">ERP e CRM para oficinas de motocicletas. O sistema relaciona clientes, motos, peças, fornecedores e ordens de serviço.</p>
@@ -340,6 +345,7 @@
                       </div>
                       <figcaption>Boas-vindas e acesso</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Organização financeira no dia a dia.</p>
                       <p class="project-card__description">Lançamentos, categorias de gastos e formas de pagamento alimentam as visualizações de acompanhamento financeiro.</p>
@@ -355,6 +361,11 @@
             </div>
           </div>
         </div>
+        <dialog class="portfolio__dialog" aria-labelledby="portfolio-detail-title">
+          <form method="dialog"><button class="button" autofocus>Fechar</button></form>
+          <h3 id="portfolio-detail-title"></h3>
+          <div class="portfolio__detail-content"></div>
+        </dialog>
         <span id="portfolio-fim" tabindex="-1" class="portfolio__end"><span class="sr-only">Fim do portfólio</span></span>
       </section>
       <!-- /shared:portfolio -->
