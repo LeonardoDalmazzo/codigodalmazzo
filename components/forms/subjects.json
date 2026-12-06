@@ -1,0 +1,27 @@
+{
+  "codigodalmazzo": {
+    "software": "Desenvolvimento de software",
+    "web": "Sites e landing pages",
+    "saas": "Produtos SaaS",
+    "design": "Design de interfaces e identidade visual",
+    "integracoes": "Integrações e automações",
+    "hospedagem": "Hospedagem gerenciada"
+  },
+  "codigodalmazzo studio": {
+    "midia": "Estratégia e mídia paga",
+    "conteudo": "Conteúdo e redes sociais",
+    "seo": "SEO e presença digital",
+    "video": "Produção e edição de vídeo",
+    "mensuracao": "Mensuração e dashboards"
+  },
+  "codigodalmazzo tech": {
+    "redes": "Infraestrutura e redes",
+    "manutencao": "Diagnóstico e manutenção de computadores",
+    "hardware": "Hardware e sistemas",
+    "suporte": "Suporte e consultoria"
+  },
+  "Institucional": {
+    "parcerias": "Parcerias e colaborações",
+    "outros": "Outros assuntos"
+  }
+}
