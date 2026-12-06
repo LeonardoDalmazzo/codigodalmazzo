@@ -2,10 +2,10 @@
   <header class="portfolio__intro container">
     <p class="label label--rule">Portfólio</p>
     <h2 id="projects-title" data-reveal>Projetos selecionados.</h2>
-    <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um trabalho pelo índice.</p>
+    <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um projeto.</p>
     <div class="portfolio__paths">
       <details><summary>Índice de projetos</summary><ol>$index</ol></details>
-      <a href="#portfolio-fim">Pular portfólio</a>
+      <a href="#$skip_target">Pular portfólio</a>
     </div>
   </header>
   <div class="portfolio__scene">
@@ -17,7 +17,7 @@
           <output aria-live="polite" aria-atomic="true">01 / $total</output>
           <button class="button button--icon" type="button" data-project-step="-1" aria-label="Projeto anterior">$previous</button>
           <button class="button button--icon" type="button" data-project-step="1" aria-label="Próximo projeto">$next</button>
-          <a class="portfolio__skip" href="#portfolio-fim">Pular portfólio</a>
+          <a class="portfolio__skip" href="#$skip_target">Pular portfólio</a>
           <div class="portfolio__progress" aria-hidden="true"></div>
         </div>
         <div class="portfolio__viewport">
@@ -27,5 +27,10 @@
       </div>
     </div>
   </div>
+  <dialog class="portfolio__dialog" aria-labelledby="portfolio-detail-title">
+    <form method="dialog"><button class="button" autofocus>Fechar</button></form>
+    <h3 id="portfolio-detail-title"></h3>
+    <div class="portfolio__detail-content"></div>
+  </dialog>
   <span id="portfolio-fim" tabindex="-1" class="portfolio__end"><span class="sr-only">Fim do portfólio</span></span>
 </section>

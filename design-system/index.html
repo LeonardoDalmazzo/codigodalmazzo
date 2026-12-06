@@ -48,7 +48,6 @@
                 </div>
                 <div class="site-menu__secondary">
                   <a href="../index.html#divisoes">Todas as divisões</a>
-                  <a href="../index.html#clientes">Clientes</a>
                   <a href="../index.html#colaboradores">Colaboradores</a>
                   <a href="../index.html#contato">Contato</a>
                 </div>
@@ -64,7 +63,7 @@
         <header class="section stack">
           <p class="label label--rule">Catálogo interno</p>
           <h1>Design System.</h1>
-          <p class="lead">Padrões em uso na Home, no Studio e na Tech. Use o controle de tema do cabeçalho para comparar as superfícies.</p>
+          <p class="lead">Padrões em uso na Home, no Studio e na Tech. O cabeçalho permanece no topo e seu fundo ganha transparência ao rolar para baixo. Use o controle de tema para comparar as superfícies.</p>
           <nav class="cluster" aria-label="Seções do catálogo">
             <a href="#fundacao">Fundação</a>
             <a href="#componentes">Componentes</a>
@@ -310,7 +309,7 @@
       <details class="container">
         <summary>Como usar o portfólio editorial</summary>
         <p>O exemplo abaixo usa o mesmo componente e os mesmos registros da Home. Cada ficha combina categoria, autoria, descrição, serviços, tecnologias e capturas reais. As fichas alternam a posição do texto e do mockup em telas largas.</p>
-        <p>A rolagem, o seletor e as setas compartilham a mesma posição. Em telas menores, com movimento reduzido ou sem JavaScript, o índice leva aos artigos em sequência vertical.</p>
+        <p>A rolagem vertical percorre os projetos na horizontal. O seletor e as setas acompanham a posição. Em telas menores, “Ver detalhes” abre a ficha completa. Com movimento reduzido ou sem JavaScript, o índice leva diretamente a cada projeto.</p>
         <p>Cadastre o trabalho em <code>components/portfolio/projects.json</code>, adicione as imagens na pasta do projeto e execute <code>py -B tools/sync_components.py</code>. O campo <code>caseStudyUrl</code> recebe o caminho de um estudo já disponível. O pacote público inclui somente registros com <code>publicationStatus</code> igual a <code>aprovado</code>.</p>
       </details>
       <!-- shared:portfolio -->
@@ -318,7 +317,7 @@
         <header class="portfolio__intro container">
           <p class="label label--rule">Portfólio</p>
           <h2 id="projects-title" data-reveal>Projetos selecionados.</h2>
-          <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um trabalho pelo índice.</p>
+          <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um projeto.</p>
           <div class="portfolio__paths">
             <details><summary>Índice de projetos</summary><ol><li><a href="#projeto-loctubo">LocTubo</a></li><li><a href="#projeto-arya-mecanica">Aryá Mecânica</a></li><li><a href="#projeto-sandra-barreto">Podologia Sandra Barreto</a></li><li><a href="#projeto-hospedagem-gerenciada">Hospedagem gerenciada</a></li><li><a href="#projeto-the-oficina-system">The Oficina System</a></li><li><a href="#projeto-3finances">3Finances</a></li></ol></details>
             <a href="#portfolio-fim">Pular portfólio</a>
@@ -351,6 +350,7 @@
                       </div>
                       <figcaption>Catálogo e landing page de andaimes</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Do catálogo ao orçamento de obra.</p>
                       <p class="project-card__description">Busca por equipamento, filtros por aplicação e orçamento pelo WhatsApp conectam o catálogo de locação às páginas de campanha.</p>
@@ -374,6 +374,7 @@
                       </div>
                       <figcaption>Site da oficina</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Uma oficina de motos em primeiro plano.</p>
                       <p class="project-card__description">Fotografia da oficina, serviços e galeria de trabalhos conduzem o visitante até o formulário de contato.</p>
@@ -397,6 +398,7 @@
                       </div>
                       <figcaption>Site do consultório</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Da busca local ao agendamento.</p>
                       <p class="project-card__description">Páginas de tratamentos, guias e conteúdo por região aproximam a busca por podologia no Campo Belo do contato pelo WhatsApp.</p>
@@ -420,6 +422,7 @@
                       </div>
                       <figcaption>Página do serviço</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Depois que o site entra no ar.</p>
                       <p class="project-card__description">A página reúne planos, condições e perguntas frequentes sobre a operação de um website.</p>
@@ -443,6 +446,7 @@
                       </div>
                       <figcaption>Manual do produto</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Da ficha da moto à ordem de serviço.</p>
                       <p class="project-card__description">ERP e CRM para oficinas de motocicletas. O sistema relaciona clientes, motos, peças, fornecedores e ordens de serviço.</p>
@@ -465,6 +469,7 @@
                       </div>
                       <figcaption>Boas-vindas e acesso</figcaption>
                     </figure>
+                    <button class="button project-card__details" type="button" aria-haspopup="dialog">Ver detalhes</button>
                     <div class="project-card__copy">
                       <p class="project-card__headline">Organização financeira no dia a dia.</p>
                       <p class="project-card__description">Lançamentos, categorias de gastos e formas de pagamento alimentam as visualizações de acompanhamento financeiro.</p>
@@ -480,6 +485,11 @@
             </div>
           </div>
         </div>
+        <dialog class="portfolio__dialog" aria-labelledby="portfolio-detail-title">
+          <form method="dialog"><button class="button" autofocus>Fechar</button></form>
+          <h3 id="portfolio-detail-title"></h3>
+          <div class="portfolio__detail-content"></div>
+        </dialog>
         <span id="portfolio-fim" tabindex="-1" class="portfolio__end"><span class="sr-only">Fim do portfólio</span></span>
       </section>
       <!-- /shared:portfolio -->
@@ -547,7 +557,6 @@
             <h2>Empresa</h2>
             <a href="../index.html#sobre">Sobre nós</a>
             <a href="../index.html#projetos">Projetos</a>
-            <a href="../index.html#clientes">Clientes</a>
             <a href="../index.html#colaboradores">Colaboradores</a>
           </nav>
           <nav aria-label="Áreas no rodapé">

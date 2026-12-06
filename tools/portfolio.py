@@ -68,7 +68,7 @@ def render_card(project, number, root, template):
     return "\n".join(line for line in template.substitute(fields).splitlines() if line.strip())
 
 
-def render_portfolio(root="", public=False):
+def render_portfolio(root="", public=False, skip_target="colaboradores"):
     records = projects(public)
     if not records:
         return ('<section class="section container stack" id="projetos"><p class="label label--rule">Portfólio</p>'
@@ -79,4 +79,4 @@ def render_portfolio(root="", public=False):
     options = "".join(f'<option value="{i}">{escape(p["title"])}</option>' for i, p in enumerate(records))
     section = Template((COMPONENT / "portfolio.html").read_text(encoding="utf-8"))
     return section.substitute(cards="\n" + indent("\n".join(cards), " " * 12), index=index, options=options,
-                              total=f"{len(cards):02}", previous=icon(root,"arrow-left"), next=icon(root,"arrow-right")).strip()
+                              skip_target=skip_target, total=f"{len(cards):02}", previous=icon(root,"arrow-left"), next=icon(root,"arrow-right")).strip()
