@@ -33,7 +33,7 @@
   .divisions[data-pin] .geometry use { pointer-events: all; }
   .divisions[data-pin] .text-link { position: relative; z-index: 2; }
   .archive-panel { padding: var(--space-5); border-inline-start: 3px solid var(--color-accent); }
-  .archive-panel p, .people p { max-width: 52ch; color: var(--color-text-secondary); }
+  .archive-panel p { max-width: 52ch; color: var(--color-text-secondary); }
   .method__list { padding: 0; margin: 0; list-style: none; counter-reset: step; }
   .method__list li { counter-increment: step; display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); padding-block: var(--space-3); border-top: var(--line) solid var(--color-border); }
   .method__list li::before { content: counter(step, decimal-leading-zero); align-self: center; font: var(--type-label) var(--font-family-mono); color: var(--color-text-secondary); }
