@@ -18,10 +18,12 @@ ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "
 # A lista explícita evita que uma pasta nova ou um arquivo de trabalho entre no ZIP.
 ASSETS = {
     "assets/fonts": "dm-sans-latin.woff2 OFL.txt",
-    "assets/icons": "lucide.svg site.svg LICENSE.txt",
+    "assets/icons": "lucide.svg site.svg LICENSE.txt whatsapp.svg fontawesome-LICENSE.txt",
     "assets/images": "toro.svg helice.svg torre.svg",
     "styles": "main.css reset.css variaveis.css themes.css typography.css base.css layout.css utilities.css animations.css",
     "pages": "home.css division.css gallery.js divisions.js ink.css ink.js",
+    "api/contact": "index.php response.php delivery.php",
+    "api/contact/lib/PHPMailer": "PHPMailer.php SMTP.php Exception.php LICENSE",
     "scripts": "main.js",
     "scripts/core": "theme-initial.js theme.js",
     "scripts/animations": "reveal.js scroll.js",
@@ -31,7 +33,7 @@ ASSETS = {
     "components/footer": "footer.css",
     "components/buttons": "buttons.css",
     "components/cards": "cards.css",
-    "components/forms": "forms.css brief.js",
+    "components/forms": "forms.css contact.js subjects.json contact.html",
     "components/accordion": "accordion.css",
     "components/kinetic": "kinetic.css",
     "components/marquee": "marquee.css marquee.js",

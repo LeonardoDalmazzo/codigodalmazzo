@@ -12,7 +12,7 @@ O catálogo em `design-system/index.html` apresenta instâncias que usam as mesm
 | Modelos de acervo | `components/cards/models.html`. Exemplos identificados para projetos, clientes e colaboradores. Mostram campos de conteúdo e orientam o uso de imagens e links reais. `.card__logo` oferece uma apresentação monocromática. |
 | Prancha geométrica | `components/study/study.css` e `study.js` compartilham perspectiva, inclinação e retorno ao repouso entre os três heroes. `pages/gallery.js` controla a seleção dos estudos na Home. As pranchas e os cards referenciam os contornos originais com SVG `use`. |
 | Accordion | `components/accordion/`. Títulos em `summary`; conteúdo em `details`. |
-| Briefing | `components/forms/`. Nome opcional, assunto e mensagem. O download é gerado em memória e contém texto simples. A integração de atendimento depende de um canal confirmado. |
+| Contato | `components/forms/`. Campos com validação, envio por PHP e canais de WhatsApp gerados pelo módulo Team. Consulte [Contato](contato.md). |
 | Tabela e diálogo | `components/tables/` e `components/modal/`. O catálogo demonstra cabeçalhos de tabela e diálogo modal nativo com gerenciamento de foco. |
 
 Para criar um componente, comece pelo HTML semântico e pelos tokens existentes. Coloque o CSS em `components/<nome>/` e importe-o na camada `components`. Se houver uma interação, inicialize o módulo na página que a utiliza ou em `scripts/main.js` para comportamentos compartilhados. Acrescente um exemplo ao catálogo e registre os arquivos usados nas rotas públicas na lista do empacotador.

@@ -44,4 +44,4 @@ O arquivo `publicacao/codigodalmazzo.zip` contém a lista permitida de arquivos 
 
 ## Conteúdo pendente
 
-Os estudos geométricos são ilustrações da identidade provisória. A publicação de cases, marcas e perfis depende de material real autorizado. As ofertas iniciais, o domínio oficial, os canais de atendimento, o envio de mensagens e os documentos legais aguardam definição. O formulário atual prepara um arquivo de briefing local.
+Os estudos geométricos são ilustrações da identidade provisória. A publicação de cases, marcas e perfis depende de material real autorizado. O envio do formulário depende da configuração privada de SMTP na hospedagem PHP. Consulte [Contato e publicação na HostGator](docs/contato.md).
