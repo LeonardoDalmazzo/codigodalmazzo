@@ -102,6 +102,8 @@ def check_portfolio(page, base):
     track = section.locator(".portfolio__track")
     controls = section.locator(".portfolio__controls")
     controls.wait_for()
+    paths = section.locator(".portfolio__paths")
+    assert paths.is_hidden()
     assert controls.locator("option").count() == count
     bounds = track.evaluate("""node => {
       const scene = node.closest('.portfolio__scene');
@@ -113,6 +115,8 @@ def check_portfolio(page, base):
         page.wait_for_function("""x => Math.abs(parseFloat(document.querySelector('.portfolio__track')
           .style.getPropertyValue('--portfolio-x')) + x) <= 2""", arg=distance * progress)
         assert abs(section.locator(".portfolio__panel").bounding_box()["y"]) <= 2
+        header = page.locator(".site-header").bounding_box()
+        assert controls.bounding_box()["y"] >= header["y"] + header["height"] + 16
         fraction = controls.evaluate("e => Number(e.style.getPropertyValue('--portfolio-progress'))")
         assert abs(fraction - (1 + progress * (count - 1)) / count) < .002
     controls.locator('[data-project-step="1"]').press("Enter")
@@ -125,23 +129,39 @@ def check_portfolio(page, base):
     assert abs(cards.last.bounding_box()["x"] - track.locator("..").bounding_box()["x"]) <= 2
     page.evaluate("y => scrollTo({top:y, behavior:'instant'})", start + distance + 100)
     assert section.locator(".portfolio__panel").bounding_box()["y"] < -95
-    contents = section.locator("details")
-    contents.locator("summary").press("Enter")
-    contents.locator("a").nth(1).press("Enter")
-    assert controls.locator("select").input_value() == "1"
-    assert cards.nth(1).evaluate("e => e === document.activeElement")
     controls.locator(".portfolio__skip").press("Enter")
-    page.wait_for_function("document.activeElement.id === 'portfolio-fim'")
+    page.wait_for_function("document.activeElement.id === 'colaboradores'")
     page.emulate_media(reduced_motion="reduce")
     controls.wait_for(state="hidden")
     assert section.get_attribute("data-pinned") is None
+    assert paths.is_visible()
     assert cards.last.bounding_box()["y"] > cards.first.bounding_box()["y"]
     assert not track.locator('a[tabindex="-1"]').count()
-    page.emulate_media(reduced_motion="no-preference")
     page.set_viewport_size({"width": 390, "height": 780})
     controls.wait_for(state="hidden")
-    assert cards.last.bounding_box()["y"] > cards.first.bounding_box()["y"]
-    print(f"Portfólio com {count} fichas: rolagem reversível, saída, controles, índice, teclado e lista móvel verificados.")
+    assert paths.is_visible()
+    paths.locator("summary").press("Enter")
+    paths.locator("ol a").nth(1).press("Enter")
+    assert urlsplit(page.url).fragment == cards.nth(1).get_attribute("id")
+    paths.locator(":scope > a").press("Enter")
+    page.wait_for_function("document.activeElement.id === 'colaboradores'")
+    page.emulate_media(reduced_motion="no-preference")
+    controls.wait_for()
+    assert paths.is_hidden()
+    start = section.locator(".portfolio__scene").evaluate("e => e.getBoundingClientRect().top + scrollY")
+    for i, card in enumerate(cards.all()):
+        offset = card.evaluate("e => e.offsetLeft")
+        page.evaluate("y => scrollTo({top:y, behavior:'instant'})", start + offset)
+        page.wait_for_function("i => document.querySelector('.portfolio__controls select').selectedIndex === i", arg=i)
+        assert abs(section.locator(".portfolio__panel").bounding_box()["y"]) <= 2
+        assert abs(card.bounding_box()["x"] - track.locator("..").bounding_box()["x"]) < 2
+    cards.last.locator(".project-card__details").click()
+    dialog = section.locator("dialog")
+    assert dialog.is_visible() and dialog.locator("h3").inner_text() == cards.last.locator("h3").inner_text()
+    dialog.locator("button").click()
+    controls.locator(".portfolio__skip").click()
+    page.wait_for_function("document.activeElement.id === 'colaboradores'")
+    print(f"Portfólio com {count} fichas: navegação horizontal, controles, detalhes e saída para a equipe verificados.")
 
 
 def check_controls(page, base, internal):
@@ -195,7 +215,7 @@ def check_controls(page, base, internal):
         page.goto(urljoin(base, "design-system/"))
         opener = page.locator("[data-show-dialog]")
         opener.click()
-        assert page.locator("dialog").is_visible()
+        assert page.locator(".demo-dialog").is_visible()
         page.keyboard.press("Escape")
         assert opener.evaluate("e => e === document.activeElement")
 
