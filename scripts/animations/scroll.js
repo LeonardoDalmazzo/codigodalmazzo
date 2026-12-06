@@ -10,6 +10,8 @@ export function kineticTravel(scene) {
 
 export function initScroll() {
   const bar = document.querySelector('.page-progress');
+  const header = document.querySelector('.site-header');
+  let previousY = Math.max(0, window.scrollY);
   const scenes = [...document.querySelectorAll('[data-kinetic]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let ranges = [];
@@ -18,7 +20,11 @@ export function initScroll() {
 
   function paint() {
     pending = false;
-    const y = window.scrollY;
+    const y = Math.max(0, Math.min(window.scrollY, travel));
+    if (header && y !== previousY) {
+      header.classList.toggle('is-scrolling-down', y > previousY);
+      previousY = y;
+    }
     if (bar) bar.style.setProperty('--reading-progress', clamp(y / travel));
     ranges.forEach(({ element, top, length }) => {
       const progress = clamp((y - top) / length);

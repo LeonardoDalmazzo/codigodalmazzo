@@ -4,7 +4,7 @@ O catálogo em `design-system/index.html` apresenta instâncias que usam as mesm
 
 | Componente | Implementação e uso |
 | --- | --- |
-| Header e menu | `components/header/`. O mega menu editorial usa `details` e `summary`, com links institucionais e acesso destacado a Studio e Tech. Escape devolve o foco ao acionador. |
+| Header e menu | `components/header/`. O cabeçalho permanece no topo. Ao descer, o fundo ganha transparência. Ao subir, recupera a cor sólida do tema. O mega menu editorial usa `details` e `summary`, com links institucionais e acesso destacado a Studio e Tech. Escape devolve o foco ao acionador. |
 | Tema | `scripts/core/theme.js`. Botão nativo com `data-theme-toggle` e estado pressionado acessível. |
 | Rodapé | `components/footer/`. Links institucionais, divisões, contato e situação dos documentos legais. |
 | Botões e links | `.button`, `.button--outline`, `.button--icon`, `.text-link`. Use `a` para navegação e `button` para ações. |

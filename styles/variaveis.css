@@ -58,7 +58,11 @@
   --motion-easing-default: cubic-bezier(.2,.75,.25,1);
   --z-progress: 20;
   --z-header: 10;
+  --header-row-height: 4.5rem;
   --icon-size: 1rem;
   --icon-stroke: 2;
   --control-size: 2.75rem;
+}
+@media (min-width: 65rem) {
+  :root { --header-row-height: 5rem; }
 }
