@@ -274,26 +274,56 @@
           </div>
         </section>
         <section class="section split" id="formularios">
-          <div class="section-head">
-            <h2>Formulário.</h2>
-            <p>Instância do componente de contato usado na Home.</p>
-          </div>
+          <label class="field-wide" hidden id="contact-preview-label">Prévia dos estados do formulário
+            <select id="contact-preview">
+              <option value="default">Inicial / obrigatório</option><option value="filled">Preenchido</option>
+              <option value="focus">Foco</option><option value="invalid">Inválido</option>
+              <option value="disabled">Desabilitado</option><option value="loading">Enviando</option>
+              <option value="success">Sucesso</option><option value="error">Erro</option>
+            </select>
+          </label>
           <!-- shared:contact -->
-          <form class="brief-form stack" data-brief-form>
-            <p id="brief-note">Prepare um briefing para orçamento, parceria ou colaboração. O download guarda o texto no seu dispositivo. O envio ficará disponível após a definição dos canais de contato.</p>
-            <fieldset class="brief-form__fields" disabled aria-describedby="brief-note">
-              <legend class="sr-only">Dados do briefing</legend>
-              <label>Nome (opcional)<input name="author" autocomplete="name" maxlength="100"></label>
-              <label>Assunto<select name="subject"><option>Orçamento</option><option>Parceria e colaboração</option><option>Contato comercial</option></select></label>
-              <label class="field-wide">
-                Sobre o projeto
-                <textarea name="message" required rows="4" maxlength="6000" placeholder="O que você gostaria de desenvolver ou resolver?"></textarea>
+          <div class="contact-intro">
+            <p class="label label--rule">Contato / Vamos construir juntos</p>
+            <h2 id="contact-title" data-reveal="fade-up">Qual é a sua ideia?</h2>
+            <p class="lead">Tem uma ideia, um projeto ou um problema que precisa de uma solução? Conte um pouco sobre o que você precisa. Vamos construir o próximo passo juntos.</p>
+            <div class="contact-direct">
+              <h3>Prefere uma conversa direta?</h3>
+              <p>Escolha com quem deseja conversar pelo WhatsApp. Estamos disponíveis para conhecer sua ideia e construir soluções em conjunto.</p>
+              <a class="button button--outline contact-whatsapp" data-shape="toro" data-recipient="leo" href="https://wa.me/5511991795884?text=Ol%C3%A1%21%20Conheci%20a%20codigodalmazzo%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20ideia%20ou%20projeto."><img src="../assets/images/toro.svg" alt="" width="36" height="36"><span><strong>Leo · Leonardo Dalmazzo</strong><small>Co-founder / Development</small></span><span class="contact-number">+55 11 99179-5884</span><i aria-hidden="true"></i></a>
+              <a class="button button--outline contact-whatsapp" data-shape="torre" data-recipient="luo" href="https://wa.me/5511992061423?text=Ol%C3%A1%21%20Conheci%20a%20codigodalmazzo%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20ideia%20ou%20projeto."><img src="../assets/images/torre.svg" alt="" width="36" height="36"><span><strong>Luo · Lucas</strong><small>Co-founder / Tech</small></span><span class="contact-number">+55 11 99206-1423</span><i aria-hidden="true"></i></a>
+              <a class="button button--outline contact-whatsapp" data-shape="helice" data-recipient="jah" href="https://wa.me/5511967619783?text=Ol%C3%A1%21%20Conheci%20a%20codigodalmazzo%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20ideia%20ou%20projeto."><img src="../assets/images/helice.svg" alt="" width="36" height="36"><span><strong>Jah · Jader</strong><small>Co-founder / Design</small></span><span class="contact-number">+55 11 96761-9783</span><i aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <form class="contact-form" data-contact-form method="post" action="../api/contact/index.php">
+            <fieldset class="contact-fields">
+              <legend>Enviar uma mensagem</legend>
+              <p class="field-wide contact-note">Todos os campos são obrigatórios, exceto o telefone.</p>
+              <label for="contact-name">Nome
+                <input id="contact-name" name="name" aria-describedby="error-name" autocomplete="name" required maxlength="100">
+                <small class="field-error" id="error-name"></small>
               </label>
-              <button class="button field-wide" type="submit">Baixar meu briefing <svg class="icon" aria-hidden="true" focusable="false"><use href="../assets/icons/lucide.svg#download"></use></svg></button>
+              <label for="contact-subject">Assunto
+                <select id="contact-subject" name="subject" aria-describedby="error-subject" required><option value="">Selecione um assunto</option><optgroup label="codigodalmazzo"><option value="software">Desenvolvimento de software</option><option value="web">Sites e landing pages</option><option value="saas">Produtos SaaS</option><option value="design">Design de interfaces e identidade visual</option><option value="integracoes">Integrações e automações</option><option value="hospedagem">Hospedagem gerenciada</option></optgroup><optgroup label="codigodalmazzo studio"><option value="midia">Estratégia e mídia paga</option><option value="conteudo">Conteúdo e redes sociais</option><option value="seo">SEO e presença digital</option><option value="video">Produção e edição de vídeo</option><option value="mensuracao">Mensuração e dashboards</option></optgroup><optgroup label="codigodalmazzo tech"><option value="redes">Infraestrutura e redes</option><option value="manutencao">Diagnóstico e manutenção de computadores</option><option value="hardware">Hardware e sistemas</option><option value="suporte">Suporte e consultoria</option></optgroup><optgroup label="Institucional"><option value="parcerias">Parcerias e colaborações</option><option value="outros">Outros assuntos</option></optgroup></select>
+                <small class="field-error" id="error-subject"></small>
+              </label>
+              <label for="contact-email">E-mail
+                <input id="contact-email" name="email" aria-describedby="error-email" type="email" autocomplete="email" required maxlength="254">
+                <small class="field-error" id="error-email"></small>
+              </label>
+              <label for="contact-phone">Telefone / WhatsApp (opcional)
+                <input id="contact-phone" name="phone" aria-describedby="error-phone" type="tel" autocomplete="tel" maxlength="32" placeholder="(11) 99999-9999">
+                <small class="field-error" id="error-phone"></small>
+              </label>
+              <label class="field-wide" for="contact-message">Mensagem
+                <textarea id="contact-message" name="message" aria-describedby="error-message" required rows="5" minlength="10" maxlength="4000" placeholder="Conte um pouco sobre sua ideia, projeto ou necessidade."></textarea>
+                <small class="field-error" id="error-message"></small>
+              </label>
+              <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+              <p class="field-wide contact-note">Seus dados serão utilizados para responder à sua solicitação e dar continuidade ao atendimento.</p>
+              <button class="button" type="submit">Enviar mensagem</button>
+              <p class="contact-feedback field-wide" role="status" aria-live="polite" aria-atomic="true"></p>
             </fieldset>
-            <noscript>
-              <p>Ative o JavaScript para preparar o arquivo de texto.</p>
-            </noscript>
           </form>
           <!-- /shared:contact -->
         </section>
@@ -575,7 +605,6 @@
           <div class="site-footer__contact">
             <h2>Contato</h2>
             <a href="../index.html#contato">Orçamentos e parcerias</a>
-            <p>Canais e redes sociais em preparação.</p>
           </div>
         </div>
         <div class="site-footer__end">

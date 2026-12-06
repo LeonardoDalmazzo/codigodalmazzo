@@ -1,12 +1,14 @@
 """Atualiza as cópias estáticas dos componentes nas páginas do site."""
 from pathlib import Path
 import re
+import json
+from html import escape
 
 if __package__:
-    from .team import render_team, fragment
+    from .team import render_team, fragment, contact_channels
     from .portfolio import render_portfolio
 else:
-    from team import render_team, fragment
+    from team import render_team, fragment, contact_channels
     from portfolio import render_portfolio
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +36,12 @@ def sync(page):
         else:
             source = (ROOT / PARTS[match[3]]).read_text(encoding="utf-8")
             markup = source.strip().replace("{{root}}", prefix)
+            if match[3] == "contact":
+                groups = json.loads((ROOT / "components/forms/subjects.json").read_text(encoding="utf-8"))
+                options = "".join(f'<optgroup label="{escape(group)}">' + "".join(
+                    f'<option value="{escape(key)}">{escape(label)}</option>' for key, label in items.items()
+                ) + "</optgroup>" for group, items in groups.items())
+                markup = markup.replace("{{options}}", options).replace("{{channels}}", contact_channels(prefix))
         if page == "index.html":
             markup = markup.replace('href="index.html#', 'href="#')
         lines = [match[2], *markup.splitlines(), match[4]]

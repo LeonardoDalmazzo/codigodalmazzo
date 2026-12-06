@@ -1,16 +1,40 @@
-<form class="brief-form stack" data-brief-form>
-  <p id="brief-note">Prepare um briefing para orçamento, parceria ou colaboração. O download guarda o texto no seu dispositivo. O envio ficará disponível após a definição dos canais de contato.</p>
-  <fieldset class="brief-form__fields" disabled aria-describedby="brief-note">
-    <legend class="sr-only">Dados do briefing</legend>
-    <label>Nome (opcional)<input name="author" autocomplete="name" maxlength="100"></label>
-    <label>Assunto<select name="subject"><option>Orçamento</option><option>Parceria e colaboração</option><option>Contato comercial</option></select></label>
-    <label class="field-wide">
-      Sobre o projeto
-      <textarea name="message" required rows="4" maxlength="6000" placeholder="O que você gostaria de desenvolver ou resolver?"></textarea>
+<div class="contact-intro">
+  <p class="label label--rule">Contato / Vamos construir juntos</p>
+  <h2 id="contact-title" data-reveal="fade-up">Qual é a sua ideia?</h2>
+  <p class="lead">Tem uma ideia, um projeto ou um problema que precisa de uma solução? Conte um pouco sobre o que você precisa. Vamos construir o próximo passo juntos.</p>
+  <div class="contact-direct">
+    <h3>Prefere uma conversa direta?</h3>
+    <p>Escolha com quem deseja conversar pelo WhatsApp. Estamos disponíveis para conhecer sua ideia e construir soluções em conjunto.</p>
+    {{channels}}
+  </div>
+</div>
+<form class="contact-form" data-contact-form method="post" action="{{root}}api/contact/index.php">
+  <fieldset class="contact-fields">
+    <legend>Enviar uma mensagem</legend>
+    <p class="field-wide contact-note">Todos os campos são obrigatórios, exceto o telefone.</p>
+    <label for="contact-name">Nome
+      <input id="contact-name" name="name" aria-describedby="error-name" autocomplete="name" required maxlength="100">
+      <small class="field-error" id="error-name"></small>
     </label>
-    <button class="button field-wide" type="submit">Baixar meu briefing <svg class="icon" aria-hidden="true" focusable="false"><use href="{{root}}assets/icons/lucide.svg#download"></use></svg></button>
+    <label for="contact-subject">Assunto
+      <select id="contact-subject" name="subject" aria-describedby="error-subject" required><option value="">Selecione um assunto</option>{{options}}</select>
+      <small class="field-error" id="error-subject"></small>
+    </label>
+    <label for="contact-email">E-mail
+      <input id="contact-email" name="email" aria-describedby="error-email" type="email" autocomplete="email" required maxlength="254">
+      <small class="field-error" id="error-email"></small>
+    </label>
+    <label for="contact-phone">Telefone / WhatsApp (opcional)
+      <input id="contact-phone" name="phone" aria-describedby="error-phone" type="tel" autocomplete="tel" maxlength="32" placeholder="(11) 99999-9999">
+      <small class="field-error" id="error-phone"></small>
+    </label>
+    <label class="field-wide" for="contact-message">Mensagem
+      <textarea id="contact-message" name="message" aria-describedby="error-message" required rows="5" minlength="10" maxlength="4000" placeholder="Conte um pouco sobre sua ideia, projeto ou necessidade."></textarea>
+      <small class="field-error" id="error-message"></small>
+    </label>
+    <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="field-wide contact-note">Seus dados serão utilizados para responder à sua solicitação e dar continuidade ao atendimento.</p>
+    <button class="button" type="submit">Enviar mensagem</button>
+    <p class="contact-feedback field-wide" role="status" aria-live="polite" aria-atomic="true"></p>
   </fieldset>
-  <noscript>
-    <p>Ative o JavaScript para preparar o arquivo de texto.</p>
-  </noscript>
 </form>
