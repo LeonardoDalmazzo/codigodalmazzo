@@ -33,7 +33,7 @@ def check_layout(page, base, routes, screenshots):
             checked.add(href)
             target = urlsplit(href)
             if target.netloc != urlsplit(base).netloc:
-                assert target.scheme == "https" and page.locator(".project-card a, .member-social a").evaluate_all(
+                assert target.scheme == "https" and page.locator(".project-card a, .member-social a, .contact-whatsapp").evaluate_all(
                     "(links, url) => links.some(link => link.href === url)", href), href
                 continue  # Disponibilidade de terceiros é verificada à parte.
             assert href.startswith(base), href
@@ -87,7 +87,7 @@ def check_motion(page, base, width, height):
         assert halfway == masks.evaluate_all("nodes => nodes.map(e => e.style.clipPath)")
     page.emulate_media(reduced_motion="reduce")
     assert scene.locator(".kinetic__panel").evaluate("e => getComputedStyle(e).position") == "static"
-    assert page.locator(".marquee__toggle").is_hidden()
+    assert page.locator(".marquee__track").evaluate("e => getComputedStyle(e).animationName") == "none"
     page.emulate_media(reduced_motion="no-preference")
 
 
@@ -197,20 +197,13 @@ def check_controls(page, base, internal):
     page.locator('[data-step="-1"]').click()
     page.locator("[data-study-name]").filter(has_text="Torre · estrutura e engenharia").wait_for()
     page.emulate_media(reduced_motion="no-preference")
-    pause = page.locator(".marquee__toggle")
-    pause.click()
-    assert pause.get_attribute("aria-pressed") == "true"
-    assert page.locator(".marquee__track").evaluate("e => getComputedStyle(e).animationPlayState") == "paused"
-    pause.click()
+    page.wait_for_function("document.querySelector('.marquee__track').getAnimations().some(a => a.playState === 'running')")
     page.emulate_media(reduced_motion="reduce")
-    form = page.locator("[data-brief-form]")
-    form.locator('button').click()
+    form = page.locator("[data-contact-form]")
+    form.locator("button").click()
+    assert form.locator("[name=name]").get_attribute("aria-invalid") == "true"
     assert not form.locator("textarea").evaluate("e => e.validity.valid")
-    form.locator("textarea").fill("Briefing de verificação local.")
-    with page.expect_download() as download:
-        form.locator("button").click()
-    assert download.value.suggested_filename == "briefing-codigodalmazzo.txt"
-    assert "Briefing de verificação local." in download.value.path().read_text(encoding="utf-8")
+    assert page.locator(".contact-whatsapp").count() == 3
     if internal:
         page.goto(urljoin(base, "design-system/"))
         opener = page.locator("[data-show-dialog]")
@@ -264,7 +257,7 @@ def run(base, channel, internal, screenshots=None):
             assert static_page.locator(".site-menu__panel a").first.is_visible()
         browser.close()
     assert not issues, issues
-    print("Tema, teclado, galeria, download, movimento, navegação sem JS e console verificados.")
+    print("Tema, teclado, galeria, formulário, movimento, navegação sem JS e console verificados.")
 
 
 if __name__ == "__main__":

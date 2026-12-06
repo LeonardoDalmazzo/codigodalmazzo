@@ -32,7 +32,8 @@ def check_heroes(page, base):
 
 def seek(scene, fraction):
     scene.evaluate("""async (s, p) => {
-      const top = s.getBoundingClientRect().top + scrollY + s.clientTop;
+      // O primeiro pixel inteiro dentro da cena já ativa a fixação do painel.
+      const top = Math.ceil(s.getBoundingClientRect().top + scrollY + s.clientTop);
       scrollTo({top: top + p * parseFloat(getComputedStyle(s,'::after').height), behavior: 'instant'});
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
     }""", fraction)
