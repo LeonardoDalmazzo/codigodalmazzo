@@ -11,7 +11,7 @@ function initPortfolio(section) {
   const output = controls.querySelector('output');
   const previous = controls.querySelector('[data-project-step="-1"]');
   const next = controls.querySelector('[data-project-step="1"]');
-  const media = matchMedia('(min-width: 60rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference)');
+  const media = matchMedia('(prefers-reduced-motion: no-preference)');
   const format = number => String(number).padStart(2, '0');
   let pinned = false;
   let top = 0;
@@ -44,7 +44,7 @@ function initPortfolio(section) {
       // aria-disabled mantém o foco no acionador ao chegar a uma extremidade.
       previous.setAttribute('aria-disabled', String(index === 0));
       next.setAttribute('aria-disabled', String(index === cards.length - 1));
-      cards.forEach((card, i) => card.querySelectorAll('a').forEach(link => {
+      cards.forEach((card, i) => card.querySelectorAll('a, button').forEach(link => {
         link.tabIndex = i === index ? 0 : -1;
       }));
     }
@@ -76,7 +76,7 @@ function initPortfolio(section) {
       scene.style.removeProperty('--portfolio-travel');
       track.style.removeProperty('--portfolio-x');
       if (active >= 0) {
-        track.querySelectorAll('a[tabindex]').forEach(link => link.removeAttribute('tabindex'));
+        track.querySelectorAll('a[tabindex], button[tabindex]').forEach(link => link.removeAttribute('tabindex'));
         active = -1;
       }
     }
@@ -96,6 +96,17 @@ function initPortfolio(section) {
   track.addEventListener('focusin', event => {
     const card = event.target.closest('.project-card');
     if (card && cards.indexOf(card) !== active) go(cards.indexOf(card));
+  });
+  const dialog = section.querySelector('.portfolio__dialog');
+  track.addEventListener('click', event => {
+    const button = event.target.closest('.project-card__details');
+    if (!button) return;
+    const card = button.closest('.project-card');
+    dialog.querySelector('h3').textContent = card.querySelector('h3').textContent;
+    const copy = card.querySelector('.project-card__copy').cloneNode(true);
+    copy.querySelectorAll('[tabindex]').forEach(link => link.removeAttribute('tabindex'));
+    dialog.querySelector('.portfolio__detail-content').replaceChildren(copy);
+    dialog.showModal();
   });
   const contents = section.querySelector('details');
   contents.addEventListener('click', event => {

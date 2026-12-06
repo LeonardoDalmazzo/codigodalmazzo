@@ -1,4 +1,4 @@
-html { scroll-padding-top: var(--space-4); }
+html { scroll-padding-top: calc(var(--header-row-height) + var(--line) + var(--space-4)); }
 body { background: var(--color-background); color: var(--color-text-primary); }
 ::selection { color: var(--color-accent-contrast); background: var(--color-accent); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }

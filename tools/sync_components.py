@@ -26,7 +26,7 @@ def sync(page):
 
     def render(match):
         if match[3] == "portfolio":
-            markup = render_portfolio(prefix)
+            markup = render_portfolio(prefix, skip_target="portfolio-fim" if page == "design-system/index.html" else "colaboradores")
         elif match[3] == "team":
             markup = render_team(prefix)
         elif match[3] in ("portrait", "social"):
