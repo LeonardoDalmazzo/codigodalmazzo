@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.8.0 — Navegação fixa e portfólio no celular
+
+O cabeçalho permanece visível e seu fundo ganha transparência ao descer a página. No celular, a rolagem percorre os seis projetos na horizontal, com acesso à ficha completa pelo botão “Ver detalhes”. O seletor e o contador ficam abaixo do cabeçalho. Na Home, tanto o fim da sequência quanto “Pular portfólio” levam a Colaboradores. A seção provisória de clientes saiu da página e dos menus.
+
 ## v0.7.0 — Equipe e perfis
 
 A Home apresenta os três Co-founders e dá acesso ao diretório da equipe. O perfil de Leonardo reúne formação, trajetória e links profissionais. Jader e Lucas aparecem no diretório com os perfis individuais em preparação.
