@@ -9,12 +9,14 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 if __package__:
     from .portfolio import asset_path, projects, render_portfolio
+    from .team import MEMBERS, PROFILE_PAGES
 else:
     from portfolio import asset_path, projects, render_portfolio
+    from team import MEMBERS, PROFILE_PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "tech/",
-          "team/index.html": "team/", "team/leonardo/index.html": "team/leonardo/"}
+          "team/index.html": "team/", **{path: f"team/{slug}/" for path, slug in PROFILE_PAGES.items()}}
 # A lista explícita evita que uma pasta nova ou um arquivo de trabalho entre no ZIP.
 ASSETS = {
     "assets/fonts": "dm-sans-latin.woff2 OFL.txt",
@@ -28,7 +30,7 @@ ASSETS = {
     "scripts/core": "theme-initial.js theme.js",
     "scripts/animations": "reveal.js scroll.js",
     "components/team": "team.css globe.svg github.svg linkedin.svg instagram.svg",
-    "assets/images/team/leonardo": "anime.webp standard.webp",
+    **{f"assets/images/team/{slug}": "anime.webp standard.webp" for slug in MEMBERS},
     "components/header": "header.css menu.js",
     "components/footer": "footer.css",
     "components/buttons": "buttons.css",
