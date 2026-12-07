@@ -1,0 +1,44 @@
+{
+  "leonardo": {
+    "name": "Leonardo Dalmazzo",
+    "short_name": "Leonardo",
+    "full_name": "Leonardo Mesquita Dalmazzo Antunes",
+    "nickname": "Leo",
+    "identity": "Development",
+    "shape": "toro",
+    "portrait": [658, 1114],
+    "portrait_alt": "Leonardo ilustrado na motocicleta vermelha",
+    "card_bio": "Desenvolvedor Full Stack e profissional de TI. Cursa MBA em Marketing Digital no Instituto Infnet.",
+    "tags": ["ADS · UNIP", "C# / .NET"],
+    "description": "Formação, projetos independentes, competências técnicas e interesses de Leonardo Dalmazzo.",
+    "intro": "Desenvolvimento Full Stack, suporte em TI e marketing digital. Graduado em ADS pela UNIP, curso MBA no Instituto Infnet.",
+    "biography": "biography-leonardo.html",
+    "links": {
+      "globe": "https://leonardodalmazzo.com/",
+      "linkedin": "https://linkedin.com/in/leonardodalmazzo",
+      "github": "https://github.com/LeonardoDalmazzo",
+      "instagram": "https://www.instagram.com/leonardodalmazzo/"
+    }
+  },
+  "jader": {
+    "name": "Jader",
+    "nickname": "Jah",
+    "identity": "Studio",
+    "contact_identity": "Design",
+    "shape": "helice",
+    "portrait": [758, 1114],
+    "portrait_alt": "Retrato ilustrado de Jader",
+    "provisional": true,
+    "links": {}
+  },
+  "lucas": {
+    "name": "Lucas",
+    "nickname": "Luo",
+    "identity": "Tech",
+    "shape": "torre",
+    "portrait": [635, 785],
+    "portrait_alt": "Retrato ilustrado de Lucas",
+    "provisional": true,
+    "links": {}
+  }
+}

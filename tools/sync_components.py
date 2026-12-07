@@ -5,14 +5,14 @@ import json
 from html import escape
 
 if __package__:
-    from .team import render_team, fragment, contact_channels
+    from .team import PROFILE_PAGES, contact_channels, render_portrait, render_profile, render_social, render_team
     from .portfolio import render_portfolio
 else:
-    from team import render_team, fragment, contact_channels
+    from team import PROFILE_PAGES, contact_channels, render_portrait, render_profile, render_social, render_team
     from portfolio import render_portfolio
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("index.html", "studio/index.html", "tech/index.html", "design-system/index.html", "team/index.html", "team/leonardo/index.html")
+PAGES = ("index.html", "studio/index.html", "tech/index.html", "design-system/index.html", "team/index.html", *PROFILE_PAGES)
 PARTS = {
     "header": "components/header/header.html",
     "footer": "components/footer/footer.html",
@@ -25,14 +25,17 @@ REGION = re.compile(r"^([ \t]*)(<!-- shared:(\w+) -->).*?(<!-- /shared:\3 -->)",
 def sync(page):
     path = ROOT / page
     prefix = "../" * (len(Path(page).parts) - 1)
+    member = PROFILE_PAGES.get(page)
 
     def render(match):
         if match[3] == "portfolio":
             markup = render_portfolio(prefix, skip_target="portfolio-fim" if page == "design-system/index.html" else "colaboradores")
         elif match[3] == "team":
             markup = render_team(prefix)
-        elif match[3] in ("portrait", "social"):
-            markup = fragment(match[3], prefix)
+        elif match[3] == "portrait":
+            markup = render_portrait(member, prefix)
+        elif match[3] == "social":
+            markup = render_social(member, prefix)
         else:
             source = (ROOT / PARTS[match[3]]).read_text(encoding="utf-8")
             markup = source.strip().replace("{{root}}", prefix)
@@ -47,9 +50,11 @@ def sync(page):
         lines = [match[2], *markup.splitlines(), match[4]]
         return "\n".join((match[1] + line).rstrip() for line in lines)
 
-    original = path.read_text(encoding="utf-8")
-    result = REGION.sub(render, original)
+    original = path.read_text(encoding="utf-8") if path.exists() else None
+    source = render_profile(member, prefix) if member else original
+    result = REGION.sub(render, source)
     if result != original:
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(result, encoding="utf-8")
 
 
