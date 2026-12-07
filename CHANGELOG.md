@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.8.1 — Perfis de Lucas e Jader
+
+Os cards da equipe dão acesso aos perfis individuais de Lucas e Jader. Cada perfil tem fotografia e ilustração próprias, com alternância por mouse, teclado ou toque. Os textos biográficos estão identificados como provisórios, e os links pessoais aguardam confirmação.
+
+Desde a v0.8.0, a Home também incorpora o formulário de contato comercial com envio por e-mail e os canais de WhatsApp da equipe.
+
 ## v0.8.0 — Navegação fixa e portfólio no celular
 
 O cabeçalho permanece visível e seu fundo ganha transparência ao descer a página. No celular, a rolagem percorre os seis projetos na horizontal, com acesso à ficha completa pelo botão “Ver detalhes”. O seletor e o contador ficam abaixo do cabeçalho. Na Home, tanto o fim da sequência quanto “Pular portfólio” levam a Colaboradores. A seção provisória de clientes saiu da página e dos menus.
