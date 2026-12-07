@@ -15,7 +15,7 @@ else:
     from team import MEMBERS, PROFILE_PAGES
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = {"index.html": "", "studio/index.html": "studio/", "tech/index.html": "tech/",
+ROUTES = {"index.html": "", "services.html": "services.html", "studio/index.html": "studio/", "tech/index.html": "tech/",
           "team/index.html": "team/", **{path: f"team/{slug}/" for path, slug in PROFILE_PAGES.items()}}
 # A lista explícita evita que uma pasta nova ou um arquivo de trabalho entre no ZIP.
 ASSETS = {
@@ -23,7 +23,7 @@ ASSETS = {
     "assets/icons": "lucide.svg site.svg LICENSE.txt whatsapp.svg fontawesome-LICENSE.txt",
     "assets/images": "toro.svg helice.svg torre.svg",
     "styles": "main.css reset.css variaveis.css themes.css typography.css base.css layout.css utilities.css animations.css",
-    "pages": "home.css division.css gallery.js divisions.js ink.css ink.js",
+    "pages": "home.css services.css division.css gallery.js divisions.js ink.css ink.js",
     "api/contact": "index.php response.php delivery.php",
     "api/contact/lib/PHPMailer": "PHPMailer.php SMTP.php Exception.php LICENSE",
     "scripts": "main.js",
