@@ -16,7 +16,7 @@ Acesse a [Home](http://127.0.0.1:8765/), o [Studio](http://127.0.0.1:8765/studio
 
 | Caminho | Conteúdo |
 | --- | --- |
-| `index.html`, `studio/`, `tech/` | Rotas comerciais em HTML5 semântico |
+| `index.html`, `services.html`, `studio/`, `tech/` | Rotas comerciais em HTML5 semântico |
 | `design-system/` | Catálogo interno de tokens, componentes e movimento |
 | `styles/`, `pages/` | CSS em camadas, tokens globais, estilos de página e galeria da Home |
 | `components/` | Fragmentos compartilhados, estilos e comportamentos específicos |
@@ -26,6 +26,8 @@ Acesse a [Home](http://127.0.0.1:8765/), o [Studio](http://127.0.0.1:8765/studio
 | `docs/` | Decisões e instruções de manutenção |
 
 ## Trabalhar no projeto
+
+A [página de serviços](services.html) e os accordions da Home compartilham o cadastro em `components/services/catalog.json`. Cada especialidade possui um resumo, uma descrição comercial e uma lista de serviços. Os produtos referenciam o portfólio pelo slug e usam seu nome, estágio e endereço. Após editar os cadastros, execute `py -B tools/sync_components.py`.
 
 - **Nova página ou componente.** Siga os exemplos de Studio e Tech. Edite o fragmento compartilhado em `components/` e sincronize com `py -B tools/sync_components.py`. [Arquitetura](docs/architecture.md) e [componentes](docs/components.md)
 - **Tema e identidade.** O botão no cabeçalho alterna o tema. Edite os primitivos e tokens em `styles/variaveis.css` e o mapeamento escuro em `styles/themes.css`. Confira as mudanças no catálogo. [Design System](docs/design-system.md)

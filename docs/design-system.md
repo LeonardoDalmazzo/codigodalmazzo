@@ -30,6 +30,8 @@ A família DM Sans está hospedada localmente, com o subconjunto latino e a lice
 
 ## Formas de identificação
 
+Em Serviços, cada forma é um link de índice com nome visível e foco de teclado. Os accordions da Home usam `data-shape` para associar o traço do item aberto à mesma especialidade. As chamadas externas dos produtos usam a seta diagonal Lucide 0.468.0 via CDN como máscara decorativa. O texto do link continua disponível se a imagem externa falhar.
+
 | Área | Forma | Conceito |
 | --- | --- | --- |
 | codigodalmazzo | Toro | Integração e continuidade |
