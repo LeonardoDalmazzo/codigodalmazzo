@@ -15,3 +15,11 @@
 .text-link { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--weight-bold); }
 .text-link > .icon { transition: transform var(--motion-duration-fast); }
 .text-link:hover > .icon { transform: translateX(.2em); }
+.product-link::after {
+  content: '';
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex: none;
+  background-color: currentColor;
+  mask: url("https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/arrow-up-right.svg") center / contain no-repeat;
+}
