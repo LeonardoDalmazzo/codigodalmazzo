@@ -1,0 +1,69 @@
+[
+  {
+    "id": "software",
+    "brand": "codigodalmazzo",
+    "shape": "toro",
+    "area": "Software e desenvolvimento",
+    "route": "index.html#sobre",
+    "link": "Conhecer a codigodalmazzo",
+    "specialties": [
+      {
+        "title": "Software sob medida e produtos SaaS",
+        "summary": "Criamos sistemas para o trabalho de cada negócio e desenvolvemos produtos próprios para oficinas e organização financeira.",
+        "detail": "Partimos das tarefas que a equipe executa hoje. Desenhamos o fluxo, conectamos os sistemas envolvidos e acompanhamos a aplicação depois da primeira entrega.",
+        "services": ["Sistemas e aplicações sob medida", "Integrações entre sistemas e automação de rotinas", "Desenvolvimento e evolução de produtos SaaS"],
+        "products": ["the-oficina-system", "3finances"]
+      },
+      {
+        "title": "Web e comércio digital",
+        "summary": "Desenhamos, publicamos e mantemos sites, landing pages e lojas virtuais, do primeiro protótipo à evolução em produção.",
+        "detail": "Uma página de campanha deve levar o visitante ao contato. Uma loja precisa ajudá-lo a encontrar um produto. Organizamos a navegação e o conteúdo a partir dessa jornada.",
+        "services": ["Sites institucionais, landing pages e e-commerce", "Portais e aplicações web, com avaliação de recursos PWA", "SEO técnico, desempenho e acessibilidade", "Publicação, hospedagem gerenciada e manutenção"]
+      }
+    ]
+  },
+  {
+    "id": "studio",
+    "brand": "codigodalmazzo.studio",
+    "shape": "helice",
+    "area": "Design e comunicação",
+    "route": "studio/",
+    "link": "Conhecer o Studio",
+    "specialties": [
+      {
+        "title": "Design, identidade e experiência digital",
+        "summary": "Traduzimos a identidade da marca em interfaces, protótipos e peças que ajudam as pessoas a reconhecer, entender e usar o produto.",
+        "detail": "Do primeiro esboço a uma biblioteca de componentes, definimos como a marca se apresenta e como cada interação funciona para quem usa o serviço.",
+        "services": ["Identidade visual e aplicação da marca", "UX/UI, usabilidade e acessibilidade digital", "Prototipação de fluxos e interfaces", "Componentes e padrões de Design System"]
+      },
+      {
+        "title": "Marketing digital e performance",
+        "summary": "Planejamos campanhas, criamos anúncios e acompanhamos eventos e conversões para orientar os próximos investimentos.",
+        "detail": "Conectamos a mensagem do anúncio à página de destino. Os relatórios mostram como as pessoas chegam, onde interagem e quais campanhas merecem ajustes.",
+        "services": ["Planejamento e gestão de Google Ads, Meta Ads e TikTok Ads", "Calendários editoriais, criativos e edição de vídeo", "Mensuração de eventos e conversões", "Dashboards, relatórios e otimização de campanhas"]
+      }
+    ]
+  },
+  {
+    "id": "tech",
+    "brand": "codigodalmazzo.tech",
+    "shape": "torre",
+    "area": "Infraestrutura e suporte",
+    "route": "tech/",
+    "link": "Conhecer a Tech",
+    "specialties": [
+      {
+        "title": "Computadores, impressoras e suporte",
+        "summary": "Investigamos falhas, configuramos equipamentos e orientamos a manutenção ou o upgrade de acordo com o uso diário.",
+        "detail": "O diagnóstico considera a máquina, os periféricos e as tarefas de quem trabalha com eles. Com esse levantamento, definimos o que ajustar, substituir ou configurar.",
+        "services": ["Diagnóstico e manutenção preventiva e corretiva de computadores", "Montagem e upgrades de hardware", "Instalação de sistemas operacionais e configuração de drivers", "Avaliação de compatibilidade para impressoras e periféricos"]
+      },
+      {
+        "title": "Infraestrutura, redes e nuvem",
+        "summary": "Configuramos redes, armazenamento e hospedagem. Avaliamos com a equipe quais serviços fazem sentido no ambiente local ou na nuvem.",
+        "detail": "Mapeamos como os equipamentos se conectam e onde aplicações e dados precisam ficar disponíveis. Essa leitura orienta a escolha do ambiente e o plano de manutenção.",
+        "services": ["Implantação e configuração de redes", "Armazenamento e cópias de segurança", "Configuração de ambientes e operação de sites", "Avaliação de servidores locais e recursos em nuvem"]
+      }
+    ]
+  }
+]

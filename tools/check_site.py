@@ -12,7 +12,7 @@ else:
     from check_geometry import check_flights, check_heroes, check_touch
     from team import MEMBERS, SOCIAL_NETWORKS
 
-PUBLIC = ("", "studio/", "tech/", "team/", *(f"team/{slug}/" for slug in MEMBERS))
+PUBLIC = ("", "services.html", "studio/", "tech/", "team/", *(f"team/{slug}/" for slug in MEMBERS))
 VIEWPORTS = ((320, 640), (360, 800), (768, 1024), (1024, 768), (1440, 900), (2560, 1080))
 
 
@@ -35,7 +35,7 @@ def check_layout(page, base, routes, screenshots):
             checked.add(href)
             target = urlsplit(href)
             if target.netloc != urlsplit(base).netloc:
-                assert target.scheme == "https" and page.locator(".project-card a, .member-social a, .contact-whatsapp").evaluate_all(
+                assert target.scheme == "https" and page.locator(".project-card a, .product-link, .member-social a, .contact-whatsapp").evaluate_all(
                     "(links, url) => links.some(link => link.href === url)", href), href
                 continue  # Disponibilidade de terceiros é verificada à parte.
             assert href.startswith(base), href
@@ -215,6 +215,31 @@ def check_controls(page, base, internal):
         assert opener.evaluate("e => e === document.activeElement")
 
 
+def check_services(page, base):
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(urljoin(base, "index.html#servicos"))
+    rows = page.locator("#servicos details")
+    assert rows.count() == 6
+    titles = rows.locator("summary").all_text_contents()
+    products = rows.locator(".product-link").evaluate_all("links => links.map(a => a.href)")
+    for row in rows.all():
+        summary = row.locator("summary")
+        if not row.evaluate("e => e.open"):
+            summary.press("Enter")
+        assert row.locator("p").is_visible() and page.locator("#servicos details[open]").count() == 1
+        summary.press("Space")
+        assert not row.evaluate("e => e.open")
+    page.locator('#servicos a[href="services.html"]').press("Enter")
+    assert page.locator(".specialty h4").all_text_contents() == titles
+    assert page.locator("#produtos .product-link").evaluate_all("links => links.map(a => a.href)") == products
+    for link in page.locator(".service-map a").all():
+        link.press("Enter")
+        assert page.url.endswith(link.get_attribute("href"))
+    page.locator('.service-hero a[href="#contato"]').press("Enter")
+    assert page.url.endswith("#contato") and page.locator(".contact-whatsapp").count() == 3
+    print("Serviços: seis accordions, catálogo, mapa de especialidades, produtos e contato verificados.")
+
+
 def check_profiles(page, base):
     page.set_viewport_size({"width": 1440, "height": 900})
     page.emulate_media(reduced_motion="reduce")
@@ -283,6 +308,7 @@ def run(base, channel, internal, screenshots=None):
         for width, height in ((360, 800), (1440, 900)):
             check_motion(page, base, width, height)
         check_controls(page, base, internal)
+        check_services(page, base)
         check_profiles(page, base)
         static = browser.new_context(java_script_enabled=False, color_scheme="dark")
         static_page = static.new_page()

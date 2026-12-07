@@ -4,3 +4,28 @@
 .accordion summary::-webkit-details-marker { display: none; }
 .accordion details[open] summary .icon { transform: rotate(180deg); }
 .accordion details p { padding-bottom: var(--space-4); max-width: 62ch; color: var(--color-text-secondary); }
+.accordion details[data-shape] summary { justify-content: start; }
+.accordion details[data-shape] summary::before {
+  content: '';
+  width: .35rem;
+  height: 1em;
+  flex: none;
+  background: var(--color-border);
+}
+.accordion details[data-shape][open] summary::before,
+.accordion details[data-shape] summary:is(:hover, :focus-visible)::before { background: var(--study-accent); }
+.accordion details[data-shape] summary .icon { margin-inline-start: auto; }
+.service-products { padding-bottom: var(--space-4); }
+@media (prefers-reduced-motion: no-preference) {
+  .accordion summary .icon { transition: transform var(--motion-duration-fast); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .accordion details[data-shape] { interpolate-size: allow-keywords; }
+    .accordion details[data-shape]::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--motion-duration-fast) var(--motion-easing-default),
+                  content-visibility var(--motion-duration-fast) allow-discrete;
+    }
+    .accordion details[data-shape][open]::details-content { block-size: auto; }
+  }
+}

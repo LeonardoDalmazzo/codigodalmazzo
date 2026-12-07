@@ -1,0 +1,83 @@
+@layer pages {
+  .service-hero {
+    display: grid;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--section-space);
+    border-bottom: var(--line) solid var(--color-border);
+  }
+  .service-hero__copy { display: grid; gap: var(--space-4); }
+  .service-hero h1 { font-size: var(--type-hero); }
+  .service-hero .cluster { margin-top: var(--space-2); }
+  .service-map { min-width: 0; }
+  .service-map > p { margin-top: var(--space-2); color: var(--color-text-secondary); }
+  .service-map__sheet { aspect-ratio: auto; padding: var(--space-3); }
+  .service-map__sheet .study__frame { inset: var(--space-2); }
+  .service-map__links {
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 35rem);
+  }
+  .service-map__links a {
+    display: grid;
+    min-width: 0;
+    justify-items: center;
+    align-content: end;
+    padding: var(--space-2);
+    color: var(--color-text-primary);
+    text-align: center;
+    text-decoration: none;
+  }
+  .service-map__links a:first-child { grid-column: span 2; width: 56%; justify-self: center; }
+  .service-map__links a span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: var(--color-stage);
+    font-size: var(--type-small);
+    font-weight: var(--weight-bold);
+    line-height: 1.25;
+  }
+  .service-map__links .geometry { width: 100%; height: auto; max-height: 12rem; color: var(--study-ink); }
+  .service-map__links a:focus-visible .geometry { color: var(--study-accent); }
+  @media (hover: hover) and (pointer: fine) {
+    :root:not([data-study-touch]) .service-map__sheet:hover .geometry { color: var(--study-ink); }
+    :root:not([data-study-touch]) .service-map__links a:hover .geometry { color: var(--study-accent); }
+    .service-map__links a:hover span { text-decoration: underline; text-underline-offset: .22em; }
+  }
+
+  .service-division {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+    border-top: var(--line) solid var(--color-border);
+  }
+  .service-division:last-child { padding-bottom: 0; }
+  .service-division__heading { display: grid; align-content: start; justify-items: start; gap: var(--space-3); }
+  .service-division__heading .label { border-inline-start: .35rem solid var(--study-accent); padding-inline-start: var(--space-2); }
+  .service-division h3, .service-product h3 { font-size: clamp(1.85rem, 3vw, 3.25rem); }
+  .specialties { display: grid; gap: var(--space-5); }
+  .specialty h4, .service-scenarios dt { font-size: var(--type-lead); font-weight: var(--weight-bold); line-height: 1.25; }
+  .specialty p { margin-block: var(--space-2); color: var(--color-text-secondary); }
+  .specialty ul { display: grid; gap: var(--space-1); margin: 0; }
+  .specialty li::marker { color: var(--color-control-border); }
+
+  .service-shelf { --surface-fill: var(--color-text-primary); color: var(--color-background); }
+  .service-shelf :focus-visible { outline-color: currentColor; }
+  .service-shelf__entries { display: grid; gap: var(--space-6); }
+  .service-product { border-top: var(--line) solid currentColor; padding-top: var(--space-3); }
+  .service-product p { max-width: 54ch; }
+  .service-scenarios { margin-bottom: var(--space-5); }
+  .service-scenarios > div { display: grid; gap: var(--space-2); border-top: var(--line) solid var(--color-border); padding-block: var(--space-4); }
+  .service-scenarios dd { max-width: 66ch; color: var(--color-text-secondary); }
+  @media (min-width: 48rem) {
+    .service-hero { grid-template-columns: 1fr 1fr; }
+    .service-division, .service-scenarios > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: var(--space-6); }
+    .service-division__heading { align-self: start; position: sticky; top: calc(var(--header-row-height) + var(--space-4)); }
+  }
+  @media (min-width: 68rem) {
+    .specialties { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-shelf__entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  }
+}

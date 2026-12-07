@@ -33,3 +33,11 @@ py -B tools/check_site.py http://127.0.0.1:8765/ --channel msedge
 Para repetir o ensaio do pacote, extraia o ZIP em uma subpasta servida por HTTP e passe a URL dessa subpasta a `tools/check_site.py` com `--public`. A verificação usa Playwright para Python e navegadores já instalados. Esses recursos são opcionais e pertencem apenas ao ambiente de teste.
 
 As dimensões móveis e ultrawide foram emuladas em navegadores de desktop. Permanecem fora desta verificação a experiência em aparelhos físicos, Safari, Firefox, leitores de tela e uma auditoria completa de conformidade WCAG 2.2 AA.
+
+## Catálogo comercial de serviços
+
+Em 6 de dezembro de 2026, a suíte passou no Chrome para as nove rotas locais e no Edge para as oito rotas públicas do ZIP extraído em subpasta. Foram examinados 81 destinos na árvore de autoria e 53 no pacote. As seis larguras entre 320 e 2560 px passaram na verificação de overflow horizontal.
+
+A verificação de Serviços percorre os seis accordions com Enter e Espaço, compara títulos e destinos dos produtos nas duas páginas, segue os três links do índice geométrico e chega aos canais comerciais pelo hero. A suíte também cobre temas, movimento reduzido, conteúdo sem JavaScript, menu, perfis, portfólio e animações da Home. O console ficou limpo com a CDN acessível. Os dois endereços dos produtos responderam com HTTP 200.
+
+Uma navegação local da página de serviços no Chrome a 1440 × 900 registrou LCP de 856 ms e CLS de 0,0002. A amostra foi feita com cache inicial vazio, sem limitação de CPU ou rede. A revisão visual incluiu a Home e as seções de especialidades e produtos em tema escuro. O ensaio do ZIP com URL-base verificou o sitemap e os metadados de publicação. O ZIP final foi gerado sem domínio configurado.

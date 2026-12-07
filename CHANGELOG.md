@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.8.2 — Catálogo comercial de serviços
+
+A Home reúne seis especialidades e dá acesso à nova página de serviços. O catálogo conecta software, design, marketing e infraestrutura em cinco exemplos de projetos, apresenta The Oficina System e Three Finances e oferece os canais comerciais da equipe.
+
+A página integra o menu, o rodapé e o pacote de publicação. A Home e o catálogo usam a mesma fonte de serviços, e os produtos reutilizam as informações do portfólio.
+
 ## v0.8.1 — Perfis de Lucas e Jader
 
 Os cards da equipe dão acesso aos perfis individuais de Lucas e Jader. Cada perfil tem fotografia e ilustração próprias, com alternância por mouse, teclado ou toque. Os textos biográficos estão identificados como provisórios, e os links pessoais aguardam confirmação.
