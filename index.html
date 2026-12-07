@@ -52,7 +52,7 @@
                   <p class="label">Institucional</p>
                   <a href="#inicio">Início</a>
                   <a href="#sobre">Sobre nós</a>
-                  <a href="#servicos">Serviços</a>
+                  <a href="services.html">Serviços</a>
                   <a href="#projetos">Projetos</a>
                 </div>
                 <div class="site-menu__divisions">
@@ -137,7 +137,7 @@
                 <h3>codigodalmazzo</h3>
                 <p class="division-card__concept">Toro · integração e continuidade</p>
                 <p>Engenharia de software, produtos SaaS e design de experiências digitais.</p>
-                <a class="text-link" href="#servicos">Explorar serviços <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                <a class="text-link" href="services.html#software">Explorar serviços <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
               </article>
               <article class="card division-card division-card--helice">
                 <div class="division-card__art"><svg class="geometry" data-shape="helice" viewBox="0 0 480 400" width="480" height="400" aria-hidden="true" focusable="false"><use href="assets/images/helice.svg#lines"></use></svg></div>
@@ -159,26 +159,38 @@
       </section>
       <section class="section container split" id="servicos" aria-labelledby="services-title">
         <div class="section-head">
-          <p class="label label--rule">Software e design</p>
+          <p class="label label--rule">Nossas competências</p>
           <h2 id="services-title">Serviços.</h2>
+          <p class="lead">Da primeira interface à rede que sustenta a operação, reunimos as especialidades que seu projeto pede.</p>
+          <p><a class="button" href="services.html">Explore nossas soluções <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a></p>
         </div>
         <div class="accordion">
-          <details open>
-            <summary>Software e produtos SaaS<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
-            <p>Engenharia de software, sistemas web e aplicações por assinatura, desde a definição do problema até a evolução do produto.</p>
+          <!-- shared:service_overview -->
+          <details name="competencias" data-shape="toro" open>
+            <summary>Software sob medida e produtos SaaS<svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
+            <div><p>Criamos sistemas para o trabalho de cada negócio e desenvolvemos produtos próprios para oficinas e organização financeira.</p><div class="cluster service-products"><a class="text-link product-link" href="https://the-oficina-system.onrender.com/">Conhecer The Oficina System</a> <a class="text-link product-link" href="https://threefinances.onrender.com/">Conhecer Three Finances</a></div></div>
           </details>
-          <details>
-            <summary>Web e comércio digital<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
-            <p>Sites institucionais, landing pages e e-commerces, com planejamento do conteúdo e do percurso de navegação.</p>
+          <details name="competencias" data-shape="toro">
+            <summary>Web e comércio digital<svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
+            <div><p>Desenhamos, publicamos e mantemos sites, landing pages e lojas virtuais, do primeiro protótipo à evolução em produção.</p></div>
           </details>
-          <details>
-            <summary>Design de interfaces e marcas<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
-            <p>Pesquisa de experiência, fluxos de uso, protótipos, interfaces e identidade visual para produtos digitais.</p>
+          <details name="competencias" data-shape="helice">
+            <summary>Design, identidade e experiência digital<svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
+            <div><p>Traduzimos a identidade da marca em interfaces, protótipos e peças que ajudam as pessoas a reconhecer, entender e usar o produto.</p></div>
           </details>
-          <details>
-            <summary>Integrações e operação<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
-            <p>Automações, integração entre sistemas e hospedagem gerenciada. O escopo depende das necessidades e do ambiente de cada projeto.</p>
+          <details name="competencias" data-shape="helice">
+            <summary>Marketing digital e performance<svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
+            <div><p>Planejamos campanhas, criamos anúncios e acompanhamos eventos e conversões para orientar os próximos investimentos.</p></div>
           </details>
+          <details name="competencias" data-shape="torre">
+            <summary>Computadores, impressoras e suporte<svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
+            <div><p>Investigamos falhas, configuramos equipamentos e orientamos a manutenção ou o upgrade de acordo com o uso diário.</p></div>
+          </details>
+          <details name="competencias" data-shape="torre">
+            <summary>Infraestrutura, redes e nuvem<svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#chevron-down"></use></svg></summary>
+            <div><p>Configuramos redes, armazenamento e hospedagem. Avaliamos com a equipe quais serviços fazem sentido no ambiente local ou na nuvem.</p></div>
+          </details>
+          <!-- /shared:service_overview -->
         </div>
       </section>
       <section class="kinetic" data-kinetic data-ink-story aria-label="Processo criativo">
@@ -194,7 +206,7 @@
           <h2 id="projects-title" data-reveal>Projetos selecionados.</h2>
           <p class="lead">Sites, produtos e serviços vistos por dentro. Role para percorrer a seleção ou escolha um projeto.</p>
           <div class="portfolio__paths">
-            <details><summary>Índice de projetos</summary><ol><li><a href="#projeto-loctubo">LocTubo</a></li><li><a href="#projeto-arya-mecanica">Aryá Mecânica</a></li><li><a href="#projeto-sandra-barreto">Podologia Sandra Barreto</a></li><li><a href="#projeto-hospedagem-gerenciada">Hospedagem gerenciada</a></li><li><a href="#projeto-the-oficina-system">The Oficina System</a></li><li><a href="#projeto-3finances">3Finances</a></li></ol></details>
+            <details><summary>Índice de projetos</summary><ol><li><a href="#projeto-loctubo">LocTubo</a></li><li><a href="#projeto-arya-mecanica">Aryá Mecânica</a></li><li><a href="#projeto-sandra-barreto">Podologia Sandra Barreto</a></li><li><a href="#projeto-hospedagem-gerenciada">Hospedagem gerenciada</a></li><li><a href="#projeto-the-oficina-system">The Oficina System</a></li><li><a href="#projeto-3finances">Three Finances</a></li></ol></details>
             <a href="#colaboradores">Pular portfólio</a>
           </div>
         </header>
@@ -203,7 +215,7 @@
             <div class="container">
               <div class="portfolio__controls" hidden>
                 <span class="label">Seleção de projetos</span>
-                <label><span class="sr-only">Escolher projeto</span><select><option value="0">LocTubo</option><option value="1">Aryá Mecânica</option><option value="2">Podologia Sandra Barreto</option><option value="3">Hospedagem gerenciada</option><option value="4">The Oficina System</option><option value="5">3Finances</option></select></label>
+                <label><span class="sr-only">Escolher projeto</span><select><option value="0">LocTubo</option><option value="1">Aryá Mecânica</option><option value="2">Podologia Sandra Barreto</option><option value="3">Hospedagem gerenciada</option><option value="4">The Oficina System</option><option value="5">Three Finances</option></select></label>
                 <output aria-live="polite" aria-atomic="true">01 / 06</output>
                 <button class="button button--icon" type="button" data-project-step="-1" aria-label="Projeto anterior"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-left"></use></svg></button>
                 <button class="button button--icon" type="button" data-project-step="1" aria-label="Próximo projeto"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></button>
@@ -329,12 +341,13 @@
                         <dt>Serviços</dt><dd>Desenvolvimento do produto, catálogo de peças e histórico das ordens de serviço.</dd>
                         <dt>Tecnologias</dt><dd>C#, Blazor, EF Core, PostgreSQL</dd>
                       </dl>
+                      <a class="text-link" href="https://the-oficina-system.onrender.com/">Visitar site <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
                     </div>
                   </article>
                   <article class="project-card" id="projeto-3finances" aria-labelledby="titulo-3finances" tabindex="-1">
                     <header class="project-card__heading">
                       <p class="project-card__category label"><span>06</span> Software · SaaS</p>
-                      <h3 id="titulo-3finances">3Finances</h3>
+                      <h3 id="titulo-3finances">Three Finances</h3>
                       <p class="project-card__nature">Produto próprio · Em desenvolvimento</p>
                     </header>
                     <figure class="project-card__figure">
@@ -352,7 +365,7 @@
                         <dt>Serviços</dt><dd>Desenvolvimento da aplicação, cadastros e acesso por conta de usuário.</dd>
                         <dt>Tecnologias</dt><dd>C#, Blazor Server, EF Core, Identity, PostgreSQL e SQLite</dd>
                       </dl>
-                      <a class="text-link" href="https://threefinances.onrender.com/Account/Login?ReturnUrl=%2F">Visitar site <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
+                      <a class="text-link" href="https://threefinances.onrender.com/">Visitar site <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-right"></use></svg></a>
                     </div>
                   </article>
                 </div>
@@ -506,7 +519,7 @@
           </nav>
           <nav aria-label="Áreas no rodapé">
             <h2>Áreas de atuação</h2>
-            <a href="#servicos">Serviços</a>
+            <a href="services.html">Serviços</a>
             <a href="studio/">Studio</a>
             <a href="tech/">Tech</a>
           </nav>
