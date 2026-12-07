@@ -12,6 +12,8 @@ As regiões `<!-- shared:header -->`, `<!-- shared:footer -->` e `<!-- shared:co
 
 Para criar uma rota, copie a estrutura de uma página interna, atualize o título, a descrição, o Open Graph, o H1, o conteúdo e os caminhos dos assets. Cadastre a rota em `PAGES` no sincronizador. Se for pública, registre-a também em `ROUTES` no empacotador e em `PUBLIC` na verificação de navegador.
 
+Os perfis de `team/` são gerados pelo mesmo sincronizador a partir de `components/team/profile.html` e `members.json`. O cadastro fornece as rotas individuais ao sincronizador, ao empacotador e aos testes de navegador. Edite os [componentes e dados da equipe](components.md) para atualizar essas páginas.
+
 ## CSS e JavaScript
 
 `styles/main.css` declara a ordem das camadas e importa a fundação e os componentes. Os estilos de Home e de divisões usam a camada `pages`. O catálogo importa os estilos de tabela e diálogo utilizados apenas nele.
@@ -20,6 +22,6 @@ O script pequeno `theme-initial.js` lê a preferência antes do CSS. O módulo `
 
 ## Pacote público
 
-`tools/package_site.py` trabalha com uma lista explícita de arquivos de runtime. Registre novos recursos públicos em `ASSETS`. O ZIP inclui três páginas, seus recursos, as licenças e o `robots.txt`. A geração acontece em um arquivo temporário no destino e a troca do ZIP ocorre quando a escrita termina.
+`tools/package_site.py` trabalha com uma lista explícita de arquivos de runtime. Registre novos recursos públicos em `ASSETS`. O ZIP inclui a Home, Studio, Tech, a página de colaboradores e os perfis individuais com seus recursos, licenças e o `robots.txt`. A geração acontece em um arquivo temporário no destino e a troca do ZIP ocorre quando a escrita termina.
 
-A opção `--base-url` aceita a URL confirmada de produção, inclusive com subdiretório. Com ela, o empacotador acrescenta canonical, `og:url` e um sitemap com as três rotas. O endereço do sitemap também entra no `robots.txt`. Em hospedagem por subpasta, a configuração de rastreamento da origem deve ser coordenada com o arquivo `robots.txt` da raiz do domínio.
+A opção `--base-url` aceita a URL confirmada de produção, inclusive com subdiretório. Com ela, o empacotador acrescenta canonical, `og:url` e um sitemap com Home, Studio e Tech. As rotas de `team/` usam `noindex`. O endereço do sitemap também entra no `robots.txt`. Em hospedagem por subpasta, a configuração de rastreamento da origem deve ser coordenada com o arquivo `robots.txt` da raiz do domínio.
