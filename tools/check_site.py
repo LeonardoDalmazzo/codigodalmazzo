@@ -7,10 +7,12 @@ from playwright.sync_api import sync_playwright
 
 if __package__:
     from .check_geometry import check_flights, check_heroes, check_touch
+    from .team import MEMBERS, SOCIAL_NETWORKS
 else:
     from check_geometry import check_flights, check_heroes, check_touch
+    from team import MEMBERS, SOCIAL_NETWORKS
 
-PUBLIC = ("", "studio/", "tech/", "team/", "team/leonardo/")
+PUBLIC = ("", "studio/", "tech/", "team/", *(f"team/{slug}/" for slug in MEMBERS))
 VIEWPORTS = ((320, 640), (360, 800), (768, 1024), (1024, 768), (1440, 900), (2560, 1080))
 
 
@@ -213,6 +215,55 @@ def check_controls(page, base, internal):
         assert opener.evaluate("e => e === document.activeElement")
 
 
+def check_profiles(page, base):
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(urljoin(base, "team/"))
+    for slug, member in MEMBERS.items():
+        route = f"team/{slug}/"
+        page.locator(f'.member-action[href$="{route}"]').click()
+        assert page.url == urljoin(base, route)
+        hero = page.locator(".member-hero")
+        assert hero.locator("h1").inner_text() == f'{member["name"]}.'
+        art = hero.locator(".member-art")
+        assert art.get_attribute("data-shape") == member["shape"]
+        assert f'/{member["shape"]}.svg' in art.evaluate("e => getComputedStyle(e, '::before').maskImage")
+        assert hero.locator(".member-preview").count() == int(member.get("provisional", False))
+        assert hero.locator(".member-social a").count() == len(member["links"])
+        if not member["links"]:
+            assert hero.locator(".member-social__placeholder").count() == len(SOCIAL_NETWORKS)
+        assert page.locator("main h2").all_text_contents() == [
+            "Quem constrói.", "Formação e trajetória.", "Tecnologia e stack.", "Além do código."
+        ]
+        for image in art.locator("img").all():
+            assert image.evaluate("async e => { await e.decode(); return [e.naturalWidth, e.naturalHeight]; }") == member["portrait"]
+        photo = art.locator(".member-photo")
+        switch = art.locator("input")
+        page.mouse.move(0, 0)
+        assert photo.evaluate("e => getComputedStyle(e).opacity") == "0"
+        art.hover()
+        assert photo.evaluate("e => getComputedStyle(e).opacity") == "1"
+        page.mouse.move(0, 0)
+        switch.press("Space")
+        assert switch.is_checked() and photo.evaluate("e => getComputedStyle(e).opacity") == "1"
+        switch.press("Space")
+        assert photo.evaluate("e => getComputedStyle(e).opacity") == "0"
+        theme = page.locator("[data-theme-toggle]")
+        for width in (1440, 360):
+            page.set_viewport_size({"width": width, "height": 900})
+            backgrounds = set()
+            for _ in range(2):
+                theme.click()
+                backgrounds.add(art.evaluate("e => getComputedStyle(e).backgroundColor"))
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            assert len(backgrounds) == 2
+        page.locator('nav[aria-label="Caminho"] a').click()
+        assert page.url == urljoin(base, "team/")
+        page.set_viewport_size({"width": 1440, "height": 900})
+    page.emulate_media(reduced_motion="no-preference")
+    print("Perfis: navegação, retratos, máscaras, temas, alternância e conteúdo provisório verificados.")
+
+
 def run(base, channel, internal, screenshots=None):
     issues = []
     routes = PUBLIC + (("design-system/",) if internal else ())
@@ -232,6 +283,7 @@ def run(base, channel, internal, screenshots=None):
         for width, height in ((360, 800), (1440, 900)):
             check_motion(page, base, width, height)
         check_controls(page, base, internal)
+        check_profiles(page, base)
         static = browser.new_context(java_script_enabled=False, color_scheme="dark")
         static_page = static.new_page()
         for route in routes:
@@ -264,7 +316,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("base", help="URL do servidor HTTP local.")
     parser.add_argument("--channel", default="chrome")
-    parser.add_argument("--public", action="store_true", help="Testa as três rotas do pacote público.")
+    parser.add_argument("--public", action="store_true", help="Testa as rotas do pacote público.")
     parser.add_argument("--screenshots", action="store_true")
     args = parser.parse_args()
     output = Path(__file__).resolve().parents[1] / ".verificacao" if args.screenshots else None
